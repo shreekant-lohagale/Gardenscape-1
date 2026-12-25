@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+@keyframes gsMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-gs-marquee {
+  display: flex;
+  width: max-content;
+  animation: gsMarquee 32s linear infinite;
+}
+
+.animate-gs-marquee:hover {
+  animation-play-state: paused;
+}
