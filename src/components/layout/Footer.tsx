@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight, Instagram } from 'lucide-react';
 import { GardenscapeLogo } from '@/components/brand/GardenscapeLogo';
 import { CONTACT } from '@/data/contact';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
@@ -13,12 +13,11 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-5">
             <GardenscapeLogo variant="horizontal" theme="dark" />
             <p className="text-sm text-[#F5F2E9]/75 max-w-md leading-relaxed">
-              Where Nature Meets Innovation. Turnkey landscape execution, curated retail &amp; wholesale plants, architectural planters, and organic growing media—crafted in collaboration with{' '}
-              <span className="text-[#D5A04B] font-semibold">MPLA Architect</span>.
+              Where Nature Meets Innovation. Turnkey landscape design &amp; execution, curated retail &amp; wholesale plants, architectural planters, and organic growing media—all under one roof.
             </p>
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 border border-[#D5A04B]/30 text-xs font-semibold text-[#D5A04B]">
-              <span>Official Design &amp; Execution Partner:</span>
-              <span className="text-[#F5F2E9]">MPLA Architect</span>
+              <span>From Blueprint to Bloom</span>
+              <span className="text-[#F5F2E9]/80">• Turnkey Landscaping</span>
             </div>
           </div>
 
@@ -60,10 +59,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Direct Contact Details */}
+          {/* Direct Contact & Connect */}
           <div className="lg:col-span-4 space-y-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
-              Direct Contact
+              Connect
             </p>
             <div className="space-y-3 text-sm">
               <a
@@ -118,6 +117,17 @@ export function Footer() {
                 </a>
               </div>
 
+              <a
+                href={CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/8 border border-white/15 text-xs font-semibold text-[#F5F2E9] hover:border-[#D5A04B] hover:text-[#D5A04B] transition-colors"
+              >
+                <Instagram className="w-4 h-4 text-[#D5A04B]" />
+                <span>{CONTACT.instagramHandle}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
               <div className="flex items-center gap-3 text-[#F5F2E9]/70 pt-1">
                 <MapPin className="w-4 h-4 text-[#D5A04B] shrink-0" />
                 <span>{CONTACT.location}</span>
@@ -128,9 +138,8 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5F2E9]/65">
           <p>© {new Date().getFullYear()} GARDENSCAPE AGRITECH. All rights reserved.</p>
-          <p>
-            Landscape Architecture Collaboration:{' '}
-            <span className="text-[#D5A04B] font-semibold">MPLA Architect × Gardenscape Agritech</span>
+          <p className="text-[#D5A04B] font-medium">
+            Where Nature Meets Innovation — From Blueprint to Bloom.
           </p>
         </div>
       </div>

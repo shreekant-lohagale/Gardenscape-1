@@ -16,19 +16,18 @@ export function BlueprintToBloomSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#162C3B]/10 text-[#162C3B] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-            Official Collaboration
+            End-to-End Expertise
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#162C3B]">
             From Blueprint <span className="italic font-medium text-[#6F873D]">to Bloom</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#1A2820]/75">
-            Design it with <strong className="text-[#162C3B]">MPLA Architect</strong>. Grow it with{' '}
-            <strong className="text-[#1A3A27]">Gardenscape Agritech</strong>. Drag the arched slider below to experience the transformation.
+            Plan it with precision. Grow it with care. Every <strong className="text-[#1A3A27]">Gardenscape Agritech</strong> project moves seamlessly from architectural vision to living garden. Drag the arched slider below to experience the transformation.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* LEFT: MPLA Architect (Deep Architectural Navy) */}
+          {/* LEFT: Phase 1 — Landscape Architecture & Planning (Deep Architectural Navy) */}
           <div className="collab-reveal lg:col-span-4 bg-[#162C3B] text-[#F5F2E9] rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
             <div className="absolute inset-0 opacity-10 pointer-events-none">
               <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -42,9 +41,9 @@ export function BlueprintToBloomSection() {
             </div>
             <div className="relative z-10">
               <span className="inline-block px-3 py-1 rounded-full border border-[#D5A04B]/50 text-[10px] font-bold tracking-[0.2em] uppercase text-[#D5A04B] mb-4">
-                Step 1 — We Design
+                Phase 1 — We Design
               </span>
-              <h3 className="font-serif text-3xl font-semibold">MPLA Architect</h3>
+              <h3 className="font-serif text-3xl font-semibold">Landscape Architecture &amp; Planning</h3>
               <p className="mt-2 text-xs sm:text-sm text-[#F5F2E9]/75">
                 Architectural planning that fits the site, the structure, and the people who inhabit it.
               </p>
@@ -129,10 +128,10 @@ export function BlueprintToBloomSection() {
           <div className="collab-reveal lg:col-span-4 bg-[#FAF8F2] border border-[#1A3A27]/15 text-[#1A2820] rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <span className="inline-block px-3 py-1 rounded-full bg-[#1A3A27] text-[#F5F2E9] text-[10px] font-bold tracking-[0.2em] uppercase mb-4">
-                Step 2 — We Grow
+                Phase 2 — We Grow
               </span>
               <h3 className="font-serif text-3xl font-semibold text-[#1A3A27]">
-                Gardenscape Agritech
+                Execution &amp; Nursery Supply
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-[#1A2820]/75">
                 We supply, plant, and maintain—ensuring every architectural design flourishes.

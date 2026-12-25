@@ -22,8 +22,7 @@ export function HeroSection() {
             </h1>
 
             <p className="hero-stagger text-base sm:text-lg text-[#1A2820]/75 max-w-xl leading-relaxed">
-              Where Nature Meets Innovation. Turnkey landscape execution, curated retail &amp; wholesale plants, architectural planters, and organic growing media—crafted in collaboration with{' '}
-              <strong className="text-[#162C3B]">MPLA Architect</strong>.
+              Where Nature Meets Innovation. Turnkey landscape design, execution, curated retail &amp; wholesale plants, architectural planters, and organic growing media—all under one roof.
             </p>
 
             <div className="hero-stagger flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
@@ -58,9 +57,9 @@ export function HeroSection() {
               </div>
               <div>
                 <p className="font-serif text-2xl sm:text-3xl font-bold text-[#162C3B] leading-tight">
-                  MPLA
+                  End-to-End
                 </p>
-                <p className="text-xs sm:text-sm text-[#1A2820]/70 mt-0.5">Architect Partner</p>
+                <p className="text-xs sm:text-sm text-[#1A2820]/70 mt-0.5">Design to Care</p>
               </div>
             </div>
           </div>
@@ -88,7 +87,7 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Overlapping Glassmorphic Card 1: MPLA × Gardenscape Badge */}
+              {/* Overlapping Glassmorphic Card 1: Turnkey Studio Badge */}
               <div className="hero-float hidden sm:flex items-center gap-3 absolute -left-8 top-24 bg-[#FAF8F2]/92 backdrop-blur-md border border-[#1A3A27]/15 rounded-2xl p-3 shadow-xl">
                 <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0">
                   <SafeImage
@@ -99,9 +98,9 @@ export function HeroSection() {
                 </div>
                 <div className="pr-2">
                   <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#6F873D]">
-                    Official Collab
+                    Turnkey Studio
                   </p>
-                  <p className="text-xs font-bold text-[#162C3B]">MPLA × Gardenscape</p>
+                  <p className="text-xs font-bold text-[#162C3B]">Blueprint to Bloom</p>
                 </div>
               </div>
 

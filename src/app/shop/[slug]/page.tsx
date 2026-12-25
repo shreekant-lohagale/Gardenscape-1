@@ -23,9 +23,31 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const title = `${item.name} (${item.priceLabel}) — GARDENSCAPE AGRITECH`;
+
   return {
-    title: `${item.name} (${item.priceLabel}) — GARDENSCAPE AGRITECH`,
+    title,
     description: item.description,
+    openGraph: {
+      title,
+      description: item.description,
+      url: `/shop/${item.slug}`,
+      type: 'website',
+      images: [
+        {
+          url: item.image,
+          width: 1200,
+          height: 800,
+          alt: item.name,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: item.description,
+      images: [item.image],
+    },
   };
 }
 

@@ -30,7 +30,9 @@ GS/
 │   └── images/                      # Real nursery, logo & project photos
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx               # Fonts, SEO metadata, CartProvider, Navbar & Footer
+│   │   ├── layout.tsx               # Fonts, SEO & OG metadata, CartProvider, Navbar & Footer
+│   │   ├── opengraph-image.tsx      # Auto-generated 1200×630 branded Open Graph preview card
+│   │   ├── twitter-image.tsx        # Twitter / X preview image re-export
 │   │   ├── globals.css              # Tailwind CSS + editorial theme variables & animations
 │   │   ├── page.tsx                 # Clean Home Page composing sections + GSAP ScrollTrigger
 │   │   ├── shop/
@@ -42,9 +44,9 @@ GS/
 │   │   ├── brand/
 │   │   │   └── GardenscapeLogo.tsx  # Multi-variant brand logo ('full' | 'horizontal' | 'mark')
 │   │   ├── layout/
-│   │   │   ├── Navbar.tsx           # Floating header + mobile menu + live Bag count
-│   │   │   ├── Footer.tsx           # Editorial footer with email, phones & MPLA credit
-│   │   │   └── QuickActionDock.tsx  # Floating WhatsApp / Call / Bag dock
+│   │   │   ├── Navbar.tsx           # Floating header + Instagram + mobile menu + live Bag count
+│   │   │   ├── Footer.tsx           # Editorial footer with email, phones & Instagram
+│   │   │   └── QuickActionDock.tsx  # Floating WhatsApp / Instagram / Call / Bag dock
 │   │   ├── sections/                # Home page sections
 │   │   │   ├── HeroSection.tsx
 │   │   │   ├── MarqueeStrip.tsx
@@ -83,12 +85,13 @@ GS/
 - **Golden Ochre**: `#D5A04B` (highlights, badges, dividers)
 - **Warm Terracotta**: `#C86E2D` (accent callouts)
 - **Olive Sage**: `#6F873D` (botanical accents)
-- **Architectural Navy**: `#162C3B` (MPLA Architect collaboration sections)
+- **Architectural Navy**: `#162C3B` (Blueprint-to-Bloom architectural planning sections)
 
 ## Contact Constants (`src/data/contact.ts`)
 - **Email**: `shreekantlohagale@gmail.com`
 - **Primary Desk**: `+91 92846 19573` (`9284619573` / `919284619573`)
 - **Secondary Desk**: `+91 84591 97397` (`8459197397` / `918459197397`)
+- **Instagram**: `@gardenscape.agritech` (`https://www.instagram.com/gardenscape.agritech/`)
 - **Location**: `Pune, Maharashtra, India`
 
 ## Coding & Architecture Rules
@@ -97,4 +100,4 @@ GS/
 3. Wrap GSAP + ScrollTrigger animations in `gsap.context()` with proper cleanup (`ctx.revert()`).
 4. Use `SafeImage` for external/local imagery and `getGmailComposeUrl` + `getMailtoUrl` (`src/lib/email.ts`) for email dispatch.
 5. In Next.js 16 App Router dynamic routes and `generateMetadata`, always treat `params` as a `Promise` and `await params`.
-6. Preserve `MPLA Architect × Gardenscape Agritech` collaboration branding across sections and footer.
+6. Keep all branding 100% **GARDENSCAPE AGRITECH** across all sections, metadata, and footer.

@@ -8,7 +8,7 @@ export function MarqueeStrip() {
             <span className="text-[#D5A04B]">✦</span>
             <span>INDOOR &amp; OUTDOOR PLANTS</span>
             <span className="text-[#D5A04B]">✦</span>
-            <span>MPLA ARCHITECT COLLABORATION</span>
+            <span>TURNKEY LANDSCAPE DESIGN</span>
             <span className="text-[#D5A04B]">✦</span>
             <span>WHOLESALE NURSERY</span>
             <span className="text-[#D5A04B]">✦</span>

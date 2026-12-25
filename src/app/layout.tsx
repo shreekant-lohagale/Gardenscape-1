@@ -22,10 +22,27 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-plus-jakarta-sans',
 });
 
+const SITE_TITLE = 'GARDENSCAPE AGRITECH — Where Nature Meets Innovation';
+const SITE_DESCRIPTION =
+  'Turnkey landscape architecture, garden execution, wholesale & retail plant nursery, designer planters, and organic growing media in Pune & across India.';
+
 export const metadata: Metadata = {
-  title: 'GARDENSCAPE AGRITECH — Where Nature Meets Innovation',
-  description:
-    'Thoughtful landscape design, turnkey execution, nursery plants, designer planters, and agritech solutions by Gardenscape Agritech in collaboration with MPLA Architect.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscape-1.vercel.app'),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: 'GARDENSCAPE AGRITECH',
+    locale: 'en_IN',
+    type: 'website',
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

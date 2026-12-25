@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageCircle, Phone, ShoppingBag } from 'lucide-react';
+import { MessageCircle, Phone, ShoppingBag, Instagram } from 'lucide-react';
 import { CONTACT } from '@/data/contact';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useCart } from '@/context/CartContext';
@@ -54,6 +54,16 @@ export function QuickActionDock() {
           <span>WhatsApp</span>
         </button>
         <a
+          href={CONTACT.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center text-xs font-semibold hover:text-[#D5A04B] transition-colors pr-2 border-r border-white/15"
+          aria-label="Instagram"
+          title={CONTACT.instagramHandle}
+        >
+          <Instagram className="w-3.5 h-3.5 text-[#D5A04B]" />
+        </a>
+        <a
           href={`tel:+91${CONTACT.phone1Raw}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold hover:text-[#D5A04B] transition-colors pr-2 border-r border-white/15"
           title={`Call ${CONTACT.phone1Display}`}
@@ -65,7 +75,7 @@ export function QuickActionDock() {
           type="button"
           onClick={() => setCartOpen(true)}
           className="inline-flex items-center gap-1 text-xs font-semibold hover:text-[#D5A04B] transition-colors pl-0.5"
-          title="Open Order Bag"
+          title="Open Inquiry Bag"
         >
           <ShoppingBag className="w-3.5 h-3.5 text-[#D5A04B]" />
           <span>{cartCount}</span>

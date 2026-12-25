@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ShoppingBag, Menu, X, ArrowRight, Phone, Mail } from 'lucide-react';
+import { ShoppingBag, Menu, X, ArrowRight, Phone, Mail, Instagram } from 'lucide-react';
 import { GardenscapeLogo } from '@/components/brand/GardenscapeLogo';
 import { CONTACT } from '@/data/contact';
 import { useCart } from '@/context/CartContext';
@@ -46,6 +46,17 @@ export function Navbar() {
           >
             <Phone className="w-3.5 h-3.5 text-[#C86E2D]" />
             <span>{CONTACT.phone1Raw}</span>
+          </a>
+
+          <a
+            href={CONTACT.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-[#F5F2E9] border border-[#1A3A27]/15 text-[#1A3A27] hover:border-[#1A3A27] hover:text-[#C86E2D] transition-colors"
+            aria-label="Follow Gardenscape Agritech on Instagram"
+            title={CONTACT.instagramHandle}
+          >
+            <Instagram className="w-4 h-4" />
           </a>
 
           <button
@@ -116,10 +127,19 @@ export function Navbar() {
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="sm:col-span-2 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#1A3A27] text-[#F5F2E9] font-semibold"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#1A3A27] text-[#F5F2E9] font-semibold"
             >
               <Mail className="w-3.5 h-3.5 text-[#D5A04B]" />
-              <span>{CONTACT.email}</span>
+              <span className="truncate">{CONTACT.email}</span>
+            </a>
+            <a
+              href={CONTACT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-[#1A3A27]/15 font-semibold text-[#1A3A27]"
+            >
+              <Instagram className="w-3.5 h-3.5 text-[#C86E2D]" />
+              <span>{CONTACT.instagramHandle}</span>
             </a>
           </div>
         </div>

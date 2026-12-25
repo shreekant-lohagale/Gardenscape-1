@@ -39,7 +39,7 @@ export const BENTO_SPACES: BentoSpace[] = [
     tags: ['Tropical Grounds', 'Poolside Palms', 'Wholesale'],
     image:
       'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
-    desc: 'Immersive resort grounds designed with MPLA Architect and executed with acclimatized nursery stock.',
+    desc: 'Immersive resort grounds thoughtfully planned and executed with acclimatized nursery stock.',
   },
   {
     id: 'rooftop',
@@ -62,7 +62,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '01',
     title: 'Consult',
     timeline: 'Days 1 – 5',
-    partner: 'MPLA Architect + Gardenscape',
+    partner: 'Consultation & Planning',
     headline: 'Site Assessment & Vision Alignment',
     image:
       'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
@@ -78,12 +78,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '02',
     title: 'Design',
     timeline: 'Weeks 1 – 3',
-    partner: 'MPLA Architect',
+    partner: 'Design Studio',
     headline: 'Master Planning & 3D Visualization',
     image:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
     description:
-      'MPLA Architect translates the brief into detailed architectural layouts, hardscape drawings, and photorealistic 3D views.',
+      'Our design team translates the brief into detailed architectural layouts, hardscape drawings, and photorealistic 3D views.',
     deliverables: [
       '2D CAD landscape & irrigation layout',
       'Species-by-species planting schedule',
@@ -94,7 +94,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '03',
     title: 'Execute',
     timeline: 'Weeks 3 – 8',
-    partner: 'Gardenscape Agritech',
+    partner: 'Execution & Nursery Team',
     headline: 'Nursery Supply & Turnkey Execution',
     image:
       'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80',
@@ -110,7 +110,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '04',
     title: 'Maintain',
     timeline: 'Ongoing AMC',
-    partner: 'Gardenscape Agritech',
+    partner: 'Horticulture Care Team',
     headline: 'Scheduled Long-Term Garden Care',
     image:
       'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=1000&q=80',

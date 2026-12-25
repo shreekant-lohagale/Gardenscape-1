@@ -16,7 +16,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     description:
       'Complete on-site landscape execution turning architectural drawings into lush, enduring living gardens.',
     variants: ['Villa Garden', 'Commercial Campus', 'Resort Grounds'],
-    specs: ['Site grading & soil prep', 'Acclimatized planting', 'MPLA Architect coordination'],
+    specs: ['Site grading & soil prep', 'Acclimatized planting', 'End-to-end site supervision'],
   },
   {
     id: 'garden-maintenance',

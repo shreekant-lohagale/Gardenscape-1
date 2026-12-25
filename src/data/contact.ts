@@ -8,6 +8,8 @@ export const CONTACT = {
   phone2Raw: '8459197397',
   phone2Display: '+91 84591 97397',
   wa2: '918459197397',
+  instagramHandle: '@gardenscape.agritech',
+  instagramUrl: 'https://www.instagram.com/gardenscape.agritech/',
   location: 'Pune, Maharashtra, India',
 } as const;
 

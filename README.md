@@ -1,7 +1,7 @@
 # GARDENSCAPE AGRITECH
 
 **Where Nature Meets Innovation.**  
-Editorial landscape architecture, turnkey garden execution, retail & wholesale nursery plants, designer planters, and organic growing media—crafted in collaboration with **MPLA Architect**.
+Editorial landscape architecture, turnkey garden execution, retail & wholesale nursery plants, designer planters, and organic growing media—all under one roof at **GARDENSCAPE AGRITECH**.
 
 ## Tech Stack
 - **Framework**: Next.js 16 (App Router, Turbopack)

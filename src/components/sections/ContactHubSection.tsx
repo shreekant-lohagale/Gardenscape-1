@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   ArrowRight,
   ExternalLink,
+  Instagram,
 } from 'lucide-react';
 import { CATALOG_ITEMS } from '@/data/catalog';
 import { CONTACT, WA_RECIPIENT_OPTIONS } from '@/data/contact';
@@ -112,7 +113,7 @@ export function ContactHubSection() {
                 Let’s Grow Something Timeless Together
               </h2>
               <p className="mt-3 text-sm text-[#F5F2E9]/75 leading-relaxed">
-                Reach us directly by phone or email for site consultations, bulk wholesale plant pricing, or MPLA Architect collaborations.
+                Reach us directly by phone or email for site consultations, bulk wholesale plant pricing, or custom landscape projects.
               </p>
             </div>
 
@@ -233,6 +234,40 @@ export function ContactHubSection() {
                     )}
                   </button>
                 </div>
+              </div>
+
+              {/* Instagram Card */}
+              <div className="p-4 rounded-2xl bg-white/8 border border-white/15 flex items-center justify-between gap-3">
+                <a
+                  href={CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 min-w-0 group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#D5A04B]/20 text-[#D5A04B] flex items-center justify-center shrink-0">
+                    <Instagram className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D5A04B]">
+                      Instagram
+                    </p>
+                    <p className="text-sm font-semibold text-white truncate group-hover:underline">
+                      {CONTACT.instagramHandle}
+                    </p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(CONTACT.instagramHandle, 'instagram')}
+                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#F5F2E9] shrink-0"
+                  aria-label="Copy Instagram Handle"
+                >
+                  {copiedKey === 'instagram' ? (
+                    <Check className="w-4 h-4 text-[#D5A04B]" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
               </div>
             </div>
 
