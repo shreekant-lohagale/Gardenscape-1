@@ -1,17 +1,59 @@
 @import "tailwindcss";
 
-:root {
+/* ==========================================================================
+   1. GARDENSCAΡE AGRITECH — BRAND TOKENS & TAILWIND V4 THEME
+   ========================================================================== */
+@theme inline {
+  --color-gs-forest: #234b35;
+  --color-gs-forest-dark: #152e20;
+  --color-gs-forest-deep: #0e2016;
+  --color-gs-ivory: #f5f2e9;
+  --color-gs-ivory-soft: #ebe6d8;
+  --color-gs-sage: #82977a;
+  --color-gs-olive: #829b45;
+  --color-gs-ochre: #d5a04b;
+  --color-gs-loam: #281b11;
+
   --font-serif: var(--font-cormorant-garamond), Georgia, serif;
   --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
 }
 
+:root {
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+
+  --gs-forest: #234b35;
+  --gs-forest-dark: #152e20;
+  --gs-ivory: #f5f2e9;
+  --gs-sage: #82977a;
+  --gs-olive: #829b45;
+  --gs-ochre: #d5a04b;
+  --gs-loam: #281b11;
+}
+
+@property --gs-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ==========================================================================
+   2. BASE, SMOOTH SCROLL, SELECTION & CUSTOM SCROLLBAR
+   ========================================================================== */
 html {
   scroll-behavior: smooth;
+  background-color: var(--gs-ivory);
+  color: var(--gs-forest-dark);
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
+  background-color: var(--gs-ivory);
+  color: var(--gs-forest-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-serif {
@@ -22,6 +64,33 @@ body {
   font-family: var(--font-sans);
 }
 
+::selection {
+  background-color: var(--gs-forest);
+  color: var(--gs-ivory);
+}
+
+/* Refined botanical scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gs-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gs-forest), var(--gs-sage));
+  border-radius: 9999px;
+  border: 2px solid var(--gs-ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gs-forest-dark);
+}
+
+/* ==========================================================================
+   3. MARQUEE TRACKS (FORWARD + REVERSE FOR DUAL KINETIC RIBBONS)
+   ========================================================================== */
 @keyframes gsMarquee {
   0% {
     transform: translateX(0%);
@@ -31,12 +100,427 @@ body {
   }
 }
 
+@keyframes gsMarqueeReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 .animate-gs-marquee {
   display: flex;
   width: max-content;
   animation: gsMarquee 32s linear infinite;
+  will-change: transform;
 }
 
-.animate-gs-marquee:hover {
+.animate-gs-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: gsMarqueeReverse 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-gs-marquee:hover,
+.animate-gs-marquee-reverse:hover {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   4. UIVERSE.IO-INSPIRED BUTTONS & INTERACTIVE CONTROLS
+   ========================================================================== */
+
+/* Primary CTA: Expanding organic spotlight sweep + tactile press */
+.uiverse-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--gs-forest);
+  color: var(--gs-ivory);
+  border: 1px solid rgba(245, 242, 233, 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.uiverse-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--gs-olive), var(--gs-ochre));
+  transform: translateY(102%) scale(1.05);
+  border-radius: 50% 50% 0 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiverse-btn-primary:hover {
+  transform: translateY(-2px);
+  color: var(--gs-forest-dark);
+  box-shadow: 0 14px 30px -10px rgba(35, 75, 53, 0.45);
+}
+
+.uiverse-btn-primary:hover::before {
+  transform: translateY(0%) scale(1);
+  border-radius: 0;
+}
+
+.uiverse-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Secondary Outline CTA: Sliding architectural ink fill */
+.uiverse-btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: transparent;
+  color: var(--gs-forest);
+  border: 1.5px solid rgba(35, 75, 53, 0.35);
+  transition: color 0.35s ease, border-color 0.35s ease, transform 0.3s ease;
+}
+
+.uiverse-btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--gs-forest);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.uiverse-btn-outline:hover {
+  color: var(--gs-ivory);
+  border-color: var(--gs-forest);
+  transform: translateY(-1px);
+}
+
+.uiverse-btn-outline:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* WhatsApp CTA: Glossy diagonal light sheen + soft emerald pulse */
+.uiverse-btn-whatsapp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #168a46 0%, #1da856 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 25px -8px rgba(22, 138, 70, 0.5);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.uiverse-btn-whatsapp::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiverse-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(22, 138, 70, 0.6);
+}
+
+.uiverse-btn-whatsapp:hover::after {
+  left: 130%;
+}
+
+/* ==========================================================================
+   5. UIVERSE.IO-INSPIRED CARDS, BORDER BEAMS & HOVER SHEEN
+   ========================================================================== */
+@keyframes gsSpinBorder {
+  to {
+    --gs-border-angle: 360deg;
+  }
+}
+
+/* Animated rotating botanical gold-sage border on hover */
+.uiverse-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(35, 75, 53, 0.12);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.uiverse-card::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--gs-border-angle),
+    transparent 20%,
+    var(--gs-ochre) 45%,
+    var(--gs-olive) 65%,
+    transparent 85%
+  );
+  opacity: 0;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.4s ease;
+  animation: gsSpinBorder 4.5s linear infinite;
+}
+
+.uiverse-card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow: 0 24px 48px -18px rgba(21, 46, 32, 0.22);
+}
+
+.uiverse-card:hover::before {
+  opacity: 1;
+}
+
+/* Dark forest card with warm ochre spotlight glow */
+.uiverse-card-dark {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, #1b3b29 0%, #11261a 100%);
+  border: 1px solid rgba(245, 242, 233, 0.12);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.uiverse-card-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(213, 160, 75, 0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.uiverse-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(213, 160, 75, 0.45);
+  box-shadow: 0 24px 50px -16px rgba(10, 24, 16, 0.55);
+}
+
+.uiverse-card-dark:hover::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   6. MICRO-INTERACTIONS: PULSING BADGE, EDITORIAL LINKS & FORM INPUTS
+   ========================================================================== */
+@keyframes gsPulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.uiverse-pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--gs-olive);
+}
+
+.uiverse-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--gs-olive);
+  animation: gsPulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Editorial underline reveal for navigation & footer links */
+.uiverse-link {
+  position: relative;
+  display: inline-block;
+}
+
+.uiverse-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gs-forest), var(--gs-ochre));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.uiverse-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Soft focus ring for inquiry inputs */
+.uiverse-input {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.uiverse-input:focus {
+  outline: none;
+  border-color: var(--gs-forest);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(35, 75, 53, 0.12);
+}
+
+/* ==========================================================================
+   7. GLASSMORPHISM, EDITORIAL GRAIN & MOTION / GSAP HELPER UTILITIES
+   ========================================================================== */
+.gs-glass {
+  background: rgba(245, 242, 233, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(35, 75, 53, 0.1);
+}
+
+.gs-glass-dark {
+  background: rgba(21, 46, 32, 0.82);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(245, 242, 233, 0.14);
+}
+
+/* Subtle luxury paper grain texture (apply to Hero or dark showcase sections) */
+.gs-grain {
+  position: relative;
+}
+
+.gs-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shimmering metallic ochre headline accent */
+@keyframes gsTextShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gs-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--gs-forest) 20%,
+    var(--gs-olive) 42%,
+    var(--gs-ochre) 52%,
+    var(--gs-forest) 75%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gsTextShimmer 7s linear infinite;
+}
+
+/* Ambient gentle float for badges and hero cards */
+@keyframes gsFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-gs-float {
+  animation: gsFloatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gs-float-delayed {
+  animation: gsFloatSlow 6.5s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+/* GSAP / Motion performance helpers */
+.gs-reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.gs-gpu {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* ==========================================================================
+   8. ACCESSIBILITY — REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gs-marquee,
+  .animate-gs-marquee-reverse,
+  .animate-gs-float,
+  .animate-gs-float-delayed,
+  .uiverse-pulse-dot::after,
+  .uiverse-card::before,
+  .gs-text-shimmer {
+    animation: none !important;
+  }
 }
