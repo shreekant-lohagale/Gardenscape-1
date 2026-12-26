@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
   motion,
@@ -11,7 +11,6 @@ import {
 } from 'motion/react';
 import {
   MessageCircle,
-  Phone,
   ShoppingBag,
   Instagram,
   Mail,
@@ -88,7 +87,6 @@ export function QuickActionDock() {
   const activeTopic =
     QUICK_TOPICS.find((t) => t.id === activeTopicId) ?? QUICK_TOPICS[0];
 
-  // Scroll-linked progress for the integrated Back-to-Top circular ring
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -97,16 +95,15 @@ export function QuickActionDock() {
   });
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setShowTopBtn(latest > 300);
+    setShowTopBtn(latest > 320);
   });
 
-  // GSAP subtle entrance lift on mount (runs on outer non-motion wrapper)
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.gs-dock-entrance', {
-        y: 36,
+        y: 28,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.75,
         delay: 0.35,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -116,7 +113,6 @@ export function QuickActionDock() {
     return () => ctx.revert();
   }, []);
 
-  // Close concierge popover on outside click or Escape
   useEffect(() => {
     if (!waDockOpen) return;
 
@@ -150,13 +146,6 @@ export function QuickActionDock() {
     }
   };
 
-  // Cursor-tracking warm ochre spotlight inside the floating pill
-  const handleSpotlightMove = (e: MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  };
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -172,11 +161,9 @@ export function QuickActionDock() {
   return (
     <div
       ref={dockContainerRef}
-      className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3 pointer-events-none"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3 pointer-events-none"
     >
-      {/* ================================================================
-          EXPANDABLE WHATSAPP CONCIERGE POPOVER (MOTION ANIMATEPRESENCE)
-      ================================================================ */}
+      {/* Expandable WhatsApp Concierge Popover */}
       <AnimatePresence>
         {waDockOpen && (
           <motion.div
@@ -184,11 +171,10 @@ export function QuickActionDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-            className="pointer-events-auto w-[calc(100vw-1.5rem)] max-w-[330px] rounded-[1.6rem] bg-[#FAF8F2]/96 backdrop-blur-xl border border-[#234B35]/18 shadow-[0_28px_70px_-16px_rgba(14,32,22,0.42)] overflow-hidden"
+            className="pointer-events-auto w-[calc(100vw-2rem)] max-w-[330px] rounded-[1.6rem] bg-[#FAF8F2]/96 backdrop-blur-xl border border-[#234B35]/18 shadow-[0_28px_70px_-16px_rgba(14,32,22,0.42)] overflow-hidden"
             role="dialog"
             aria-label="Gardenscape Agritech WhatsApp Concierge"
           >
-            {/* Dark Forest Header Band */}
             <div className="relative px-4 py-3.5 bg-gradient-to-r from-[#152E20] via-[#1C3D2B] to-[#152E20] text-[#F5F2E9] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span className="uiverse-pulse-dot" />
@@ -214,7 +200,7 @@ export function QuickActionDock() {
             </div>
 
             <div className="p-4 space-y-3.5">
-              {/* Interactive Quick Topic Selector (Motion layoutId Pills) */}
+              {/* Quick Topic Selector */}
               <div className="space-y-2">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#82977A]">
                   1. Pick Inquiry Topic
@@ -253,13 +239,12 @@ export function QuickActionDock() {
                 </div>
               </div>
 
-              {/* Dual WhatsApp Desk Launch Cards + Copy Buttons */}
+              {/* Dual WhatsApp Desk Launch Cards */}
               <div className="space-y-2">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#82977A]">
                   2. Choose Desk
                 </p>
 
-                {/* Primary Desk */}
                 <div className="flex items-center gap-1.5">
                   <a
                     href={waUrl1}
@@ -291,7 +276,6 @@ export function QuickActionDock() {
                   </motion.button>
                 </div>
 
-                {/* Secondary Desk */}
                 <div className="flex items-center gap-1.5">
                   <a
                     href={waUrl2}
@@ -324,7 +308,6 @@ export function QuickActionDock() {
                 </div>
               </div>
 
-              {/* Smart Bag Shortcut if Items are Shortlisted */}
               {cartCount > 0 && (
                 <button
                   type="button"
@@ -344,7 +327,6 @@ export function QuickActionDock() {
                 </button>
               )}
 
-              {/* Footer Row: Gmail Compose & Instagram */}
               <div className="pt-2.5 border-t border-[#234B35]/12 grid grid-cols-2 gap-2">
                 <a
                   href={gmailComposeUrl}
@@ -370,23 +352,21 @@ export function QuickActionDock() {
         )}
       </AnimatePresence>
 
-      {/* ================================================================
-          FLOATING GLASSMORPHIC ACTION PILL + SCROLL PROGRESS TOP RING
-      ================================================================ */}
-      <div className="gs-dock-entrance pointer-events-auto flex items-center gap-2">
-        {/* Scroll-Aware Circular Back-to-Top Ring Button */}
+      {/* Compact Floating Action Controls (Zero Content Overlap) */}
+      <div className="gs-dock-entrance pointer-events-auto flex items-center gap-2.5">
+        {/* Scroll-Aware Back-to-Top Progress Ring */}
         <AnimatePresence>
           {showTopBtn && (
             <motion.button
               type="button"
-              initial={{ opacity: 0, scale: 0.65, x: 12 }}
+              initial={{ opacity: 0, scale: 0.65, x: 10 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              exit={{ opacity: 0, scale: 0.65, x: 12 }}
+              exit={{ opacity: 0, scale: 0.65, x: 10 }}
               whileHover={{ y: -2, scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
               onClick={scrollToTop}
-              className="relative w-11 h-11 rounded-full bg-[#152E20]/95 backdrop-blur-xl text-[#F5F2E9] border border-[#D5A04B]/35 shadow-[0_12px_30px_rgba(14,32,22,0.45)] flex items-center justify-center group"
+              className="relative w-11 h-11 rounded-full bg-[#152E20]/92 backdrop-blur-xl text-[#F5F2E9] border border-[#D5A04B]/35 shadow-[0_12px_30px_rgba(14,32,22,0.42)] flex items-center justify-center group"
               aria-label="Scroll to top"
               title="Back to Top"
             >
@@ -418,107 +398,57 @@ export function QuickActionDock() {
           )}
         </AnimatePresence>
 
-        {/* Main Cursor-Spotlight Floating Pill Dock */}
-        <div
-          onMouseMove={handleSpotlightMove}
-          className="group/dock relative overflow-hidden flex items-center gap-1 sm:gap-1.5 gs-glass-dark text-[#F5F2E9] border border-[#D5A04B]/40 rounded-full p-1.5 shadow-[0_18px_45px_rgba(10,24,16,0.48)]"
-        >
-          {/* Warm Ochre Cursor Spotlight Sheen */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 group-hover/dock:opacity-100 transition-opacity duration-400"
-            style={{
-              background:
-                'radial-gradient(180px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(213, 160, 75, 0.25), transparent 68%)',
-            }}
-          />
-
-          {/* 1. Primary WhatsApp Concierge Toggle Pill */}
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setWaDockOpen((v) => !v)}
-            className={`relative z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
-              waDockOpen
-                ? 'bg-[#D5A04B] text-[#152E20] shadow-sm'
-                : 'bg-[#168A46] hover:bg-[#1DA856] text-white shadow-[0_4px_14px_rgba(22,138,70,0.45)]'
-            }`}
-            aria-expanded={waDockOpen}
-            aria-label="Open WhatsApp Concierge"
-          >
-            <span className="relative flex h-2 w-2">
-              {!waDockOpen && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-              )}
-              <span
-                className={`relative inline-flex rounded-full h-2 w-2 ${
-                  waDockOpen ? 'bg-[#152E20]' : 'bg-white'
-                }`}
-              />
-            </span>
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>WhatsApp</span>
-          </motion.button>
-
-          {/* 2. Instagram Quick Icon */}
-          <motion.a
-            whileHover={{ scale: 1.08, rotate: -4 }}
-            whileTap={{ scale: 0.92 }}
-            href={CONTACT.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 w-9 h-9 rounded-full flex items-center justify-center text-[#F5F2E9]/90 hover:bg-[#F5F2E9]/14 hover:text-[#D5A04B] transition-colors"
-            aria-label="Follow Gardenscape Agritech on Instagram"
-            title={CONTACT.instagramHandle}
-          >
-            <Instagram className="w-4 h-4 text-[#D5A04B]" />
-          </motion.a>
-
-          {/* 3. Direct Phone Call Pill */}
-          <motion.a
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.95 }}
-            href={`tel:+91${CONTACT.phone1Raw}`}
-            className="relative z-10 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold text-[#F5F2E9]/90 hover:bg-[#F5F2E9]/14 hover:text-[#D5A04B] transition-colors"
-            title={`Call ${CONTACT.phone1Display}`}
-            aria-label={`Call ${CONTACT.phone1Display}`}
-          >
-            <Phone className="w-3.5 h-3.5 text-[#D5A04B]" />
-            <span className="hidden sm:inline tracking-wide">{CONTACT.phone1Raw}</span>
-          </motion.a>
-
-          {/* Hairline Divider */}
-          <span aria-hidden="true" className="relative z-10 h-5 w-[1px] bg-[#F5F2E9]/16 mx-0.5" />
-
-          {/* 4. Inquiry Bag Button with Spring Pop Counter */}
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.93 }}
-            onClick={() => {
-              setWaDockOpen(false);
-              setCartOpen(true);
-            }}
-            className="relative z-10 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F5F2E9]/10 hover:bg-[#F5F2E9]/18 text-xs font-semibold text-[#F5F2E9] transition-colors"
-            title="Open Inquiry Bag"
-            aria-label="Open Inquiry Bag"
-          >
-            <ShoppingBag className="w-3.5 h-3.5 text-[#D5A04B]" />
-            <motion.span
-              key={cartCount}
-              initial={{ scale: 0.6, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 520, damping: 20 }}
-              className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold ${
-                cartCount > 0
-                  ? 'bg-[#D5A04B] text-[#152E20]'
-                  : 'bg-[#F5F2E9]/18 text-[#F5F2E9]'
-              }`}
+        {/* Compact Bag Pill (Only appears when items are shortlisted) */}
+        <AnimatePresence>
+          {cartCount > 0 && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, scale: 0.7, x: 10 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.7, x: 10 }}
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => {
+                setWaDockOpen(false);
+                setCartOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full bg-[#152E20]/95 backdrop-blur-xl border border-[#D5A04B]/45 text-[#F5F2E9] text-xs font-bold shadow-[0_14px_32px_rgba(14,32,22,0.42)]"
+              aria-label="Open Inquiry Bag"
+              title="Open Inquiry Bag"
             >
-              {cartCount}
-            </motion.span>
-          </motion.button>
-        </div>
+              <ShoppingBag className="w-4 h-4 text-[#D5A04B]" />
+              <span>{cartCount}</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* Single Circular WhatsApp Concierge Trigger */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.07, y: -2 }}
+          whileTap={{ scale: 0.93 }}
+          onClick={() => setWaDockOpen((v) => !v)}
+          className={`relative w-12 h-12 rounded-full flex items-center justify-center shadow-[0_14px_34px_rgba(14,32,22,0.45)] border transition-colors ${
+            waDockOpen
+              ? 'bg-[#D5A04B] text-[#152E20] border-[#D5A04B]'
+              : 'bg-[#168A46] hover:bg-[#1DA856] text-white border-[#F5F2E9]/20'
+          }`}
+          aria-expanded={waDockOpen}
+          aria-label="Open WhatsApp Concierge"
+          title="Chat on WhatsApp"
+        >
+          {!waDockOpen && (
+            <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6EE79A] opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-[#6EE79A] border-2 border-[#152E20]" />
+            </span>
+          )}
+          {waDockOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <MessageCircle className="w-5 h-5" />
+          )}
+        </motion.button>
       </div>
     </div>
   );

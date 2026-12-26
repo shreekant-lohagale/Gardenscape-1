@@ -23,7 +23,6 @@ import {
   Layers,
   Copy,
   Check,
-  ChevronDown,
   Phone,
 } from 'lucide-react';
 import { SafeImage } from '@/components/ui/SafeImage';
@@ -73,17 +72,6 @@ const FOCUS_MODES: FocusMode[] = [
   },
 ];
 
-const HERO_TICKER = [
-  'Landscape Execution',
-  'Garden Maintenance',
-  'Indoor & Outdoor Plants',
-  'Wholesale Nursery Supply',
-  'Architectural Pots & Planters',
-  'Precision Garden Tools',
-  'Enriched Soil & Cocopeat',
-  'Organic Manure & Compost',
-];
-
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const archCardRef = useRef<HTMLDivElement | null>(null);
@@ -100,8 +88,8 @@ export function HeroSection() {
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 140, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 140, damping: 20 });
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5.5, -5.5]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6.5, 6.5]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
 
   const handleArchMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = archCardRef.current?.getBoundingClientRect();
@@ -157,10 +145,10 @@ export function HeroSection() {
         .from(
           '.hero-stagger',
           {
-            y: 26,
+            y: 22,
             opacity: 0,
-            duration: 0.72,
-            stagger: 0.08,
+            duration: 0.7,
+            stagger: 0.07,
             clearProps: 'transform,opacity',
           },
           '-=0.55'
@@ -169,10 +157,10 @@ export function HeroSection() {
         .from(
           '.hero-arch-reveal',
           {
-            scale: 0.93,
-            y: 36,
+            scale: 0.94,
+            y: 30,
             opacity: 0,
-            duration: 1,
+            duration: 0.95,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -182,11 +170,11 @@ export function HeroSection() {
         .from(
           '.hero-float-enter',
           {
-            y: 24,
+            y: 20,
             scale: 0.92,
             opacity: 0,
-            duration: 0.75,
-            stagger: 0.14,
+            duration: 0.72,
+            stagger: 0.12,
             ease: 'back.out(1.4)',
             clearProps: 'transform,opacity',
           },
@@ -216,7 +204,7 @@ export function HeroSection() {
 
       // Ambient topographic contour drift on scroll
       gsap.to('.gs-topo-bg', {
-        yPercent: 18,
+        yPercent: 16,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -234,8 +222,8 @@ export function HeroSection() {
 
         gsap.to(obj, {
           val: target,
-          duration: 1.6,
-          delay: 0.45,
+          duration: 1.5,
+          delay: 0.4,
           ease: 'power2.out',
           onUpdate: () => {
             el.textContent = `${Math.round(obj.val)}${suffix}`;
@@ -257,7 +245,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="hero-section gs-grain relative overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-16"
+      className="hero-section gs-grain relative overflow-hidden pt-4 pb-14 sm:pt-6 sm:pb-20"
     >
       {/* Ambient Botanical Glow Orbs & Topographic Architectural Linework */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -266,7 +254,7 @@ export function HeroSection() {
         <div className="absolute bottom-0 left-1/3 w-[380px] h-[380px] rounded-full bg-[#234B35]/8 blur-[100px]" />
 
         <svg
-          className="gs-topo-bg absolute inset-0 w-full h-full opacity-[0.065] text-[#234B35]"
+          className="gs-topo-bg absolute inset-0 w-full h-full opacity-[0.06] text-[#234B35]"
           viewBox="0 0 1440 820"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
@@ -286,25 +274,20 @@ export function HeroSection() {
             stroke="currentColor"
             strokeWidth="1.2"
           />
-          <path
-            d="M-80 690 C 330 580, 600 810, 980 670 C 1240 570, 1380 690, 1520 630"
-            stroke="currentColor"
-            strokeWidth="0.9"
-          />
           <line x1="120" y1="0" x2="120" y2="820" stroke="currentColor" strokeDasharray="4 8" />
           <line x1="1320" y1="0" x2="1320" y2="820" stroke="currentColor" strokeDasharray="4 8" />
         </svg>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* ================================================================
               LEFT COLUMN — EDITORIAL TYPOGRAPHY, INTERACTIVE FOCUS & CTAs
           ================================================================ */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Animated Eyebrow Pill */}
-            <div className="hero-stagger flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#234B35]/8 border border-[#234B35]/15 text-[11px] font-bold tracking-[0.2em] uppercase text-[#234B35]">
+          <div className="lg:col-span-7 space-y-5">
+            {/* Animated Eyebrow Pills */}
+            <div className="hero-stagger flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#234B35]/8 border border-[#234B35]/15 text-[11px] font-bold tracking-[0.18em] uppercase text-[#234B35]">
                 <span className="uiverse-pulse-dot" />
                 <span>Landscape Architecture &amp; Agritech</span>
               </div>
@@ -315,7 +298,7 @@ export function HeroSection() {
             </div>
 
             {/* Masked Split-Line Editorial Headline */}
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold text-[#152E20] leading-[1.01] tracking-tight">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.15rem] font-semibold text-[#152E20] leading-[1.01] tracking-tight">
               <span className="gs-reveal-mask block">
                 <span className="gs-hero-line block">
                   Designing{' '}
@@ -336,7 +319,7 @@ export function HeroSection() {
             </h1>
 
             {/* Interactive Capability Switcher (Motion layoutId + AnimatePresence) */}
-            <div className="hero-stagger space-y-3.5 max-w-xl">
+            <div className="hero-stagger space-y-3 max-w-xl">
               <div
                 className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-[#EBE6D8]/75 border border-[#234B35]/10"
                 role="tablist"
@@ -370,17 +353,17 @@ export function HeroSection() {
                 })}
               </div>
 
-              <div className="min-h-[94px]">
+              <div className="min-h-[84px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeFocus.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-3"
+                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-2.5"
                   >
-                    <p className="text-base sm:text-lg text-[#152E20]/78 leading-relaxed">
+                    <p className="text-[15px] sm:text-base text-[#152E20]/78 leading-relaxed">
                       {activeFocus.summary}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
@@ -400,7 +383,7 @@ export function HeroSection() {
             </div>
 
             {/* Action Cluster: Magnetic Uiverse Primary + Architectural Outline + WhatsApp */}
-            <div className="hero-stagger flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <div className="hero-stagger flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-0.5">
               <motion.div
                 animate={{ x: ctaOffset.x, y: ctaOffset.y }}
                 transition={{ type: 'spring', stiffness: 260, damping: 18 }}
@@ -410,7 +393,7 @@ export function HeroSection() {
                   href="/shop"
                   onMouseMove={handleMagneticMove}
                   onMouseLeave={resetMagnetic}
-                  className="uiverse-btn-primary group w-full sm:w-auto px-7 py-4 rounded-xl text-sm sm:text-base font-semibold shadow-md"
+                  className="uiverse-btn-primary group w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm sm:text-[15px] font-semibold shadow-md whitespace-nowrap"
                 >
                   <span>Explore Store &amp; Services</span>
                   <span className="relative inline-flex w-4 h-4 overflow-hidden items-center justify-center">
@@ -422,7 +405,7 @@ export function HeroSection() {
 
               <a
                 href="#contact"
-                className="uiverse-btn-outline px-7 py-4 rounded-xl text-sm sm:text-base font-semibold"
+                className="uiverse-btn-outline px-6 py-3.5 rounded-xl text-sm sm:text-[15px] font-semibold whitespace-nowrap"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -432,7 +415,7 @@ export function HeroSection() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="uiverse-btn-whatsapp px-5 py-4 rounded-xl text-sm font-semibold"
+                className="uiverse-btn-whatsapp px-5 py-3.5 rounded-xl text-sm font-semibold whitespace-nowrap"
                 aria-label="Chat directly on WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -440,14 +423,14 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Upgraded Trust Metrics Bar (Uiverse Hover Cards + GSAP Counters) */}
-            <div className="hero-stagger pt-6 mt-2 border-t border-[#82977A]/30 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="uiverse-card p-4 flex items-start gap-3">
+            {/* Trust Metrics Bar (Uiverse Hover Cards + GSAP Counters) */}
+            <div className="hero-stagger pt-4 border-t border-[#82977A]/25 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="uiverse-card px-4 py-3.5 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#234B35]/10 text-[#234B35] flex items-center justify-center shrink-0">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-serif text-3xl font-bold text-[#152E20] leading-none">
+                  <p className="font-serif text-2xl sm:text-3xl font-bold text-[#152E20] leading-none">
                     <span className="gs-counter" data-target="10" data-suffix="+">
                       10+
                     </span>
@@ -458,12 +441,12 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="uiverse-card p-4 flex items-start gap-3">
+              <div className="uiverse-card px-4 py-3.5 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#829B45]/15 text-[#234B35] flex items-center justify-center shrink-0">
                   <Sprout className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-serif text-3xl font-bold text-[#152E20] leading-none">
+                  <p className="font-serif text-2xl sm:text-3xl font-bold text-[#152E20] leading-none">
                     <span className="gs-counter" data-target="100" data-suffix="%">
                       100%
                     </span>
@@ -474,15 +457,15 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="uiverse-card p-4 flex items-start gap-3">
+              <div className="uiverse-card px-4 py-3.5 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#D5A04B]/18 text-[#234B35] flex items-center justify-center shrink-0">
                   <Compass className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-serif text-2xl font-bold text-[#152E20] leading-none pt-0.5">
+                  <p className="font-serif text-2xl font-bold text-[#152E20] leading-none">
                     4-Stage
                   </p>
-                  <p className="text-xs text-[#152E20]/70 mt-1.5 font-medium">
+                  <p className="text-xs text-[#152E20]/70 mt-1 font-medium">
                     Consult to Maintain
                   </p>
                 </div>
@@ -519,9 +502,9 @@ export function HeroSection() {
                       d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
                     />
                   </defs>
-                  <text className="fill-current text-[8.3px] font-bold uppercase tracking-[0.23em]">
+                  <text className="fill-current text-[8.2px] font-bold uppercase tracking-[0.22em]">
                     <textPath href="#gsHeroSealPath">
-                      • BLUEPRINT TO BLOOM • GARDENSCAΡE
+                      • BLUEPRINT TO BLOOM • GARDENSCAPE
                     </textPath>
                   </text>
                 </svg>
@@ -541,10 +524,11 @@ export function HeroSection() {
               >
                 {/* Outer Architectural Double Arch Frame */}
                 <div className="p-2.5 sm:p-3 rounded-t-[15rem] rounded-b-[2rem] border border-[#D5A04B]/65 bg-gradient-to-b from-[#FAF8F2] to-[#EBE6D8]/85 shadow-[0_28px_70px_-20px_rgba(21,46,32,0.34)]">
-                  <div className="relative h-[450px] sm:h-[520px] rounded-t-[14rem] rounded-b-[1.45rem] overflow-hidden bg-[#152E20]">
+                  <div className="relative h-[430px] sm:h-[490px] rounded-t-[14rem] rounded-b-[1.45rem] overflow-hidden bg-[#152E20]">
                     <SafeImage
                       src={HERO_IMAGES.mainArch}
                       alt="Sunlit luxury architectural garden courtyard by Gardenscape Agritech"
+                      priority
                       className="hero-parallax-img w-full h-[116%] -mt-[8%] object-cover"
                     />
 
@@ -571,7 +555,7 @@ export function HeroSection() {
                           <p className="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D5A04B]">
                             {activeFocus.badgeTitle}
                           </p>
-                          <p className="font-serif text-2xl sm:text-[1.7rem] font-semibold leading-snug mt-0.5">
+                          <p className="font-serif text-2xl sm:text-[1.65rem] font-semibold leading-snug mt-0.5">
                             {activeFocus.badgeSub}
                           </p>
                         </motion.div>
@@ -656,37 +640,6 @@ export function HeroSection() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ================================================================
-            BOTTOM KINETIC CAPABILITY RIBBON + SCROLL CUE
-        ================================================================ */}
-        <div className="hero-stagger mt-16 sm:mt-20 pt-5 border-t border-[#234B35]/12 flex flex-col gap-5">
-          <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="animate-gs-marquee items-center gap-8">
-              {[...HERO_TICKER, ...HERO_TICKER].map((label, idx) => (
-                <div
-                  key={`${label}-${idx}`}
-                  className="inline-flex items-center gap-8 text-xs sm:text-sm font-medium tracking-wide text-[#152E20]/75 whitespace-nowrap"
-                >
-                  <span>{label}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D5A04B]" />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex justify-center">
-            <motion.a
-              href="#showcase"
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#234B35]/65 hover:text-[#234B35] transition-colors"
-            >
-              <span>Scroll to Explore</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#D5A04B]" />
-            </motion.a>
           </div>
         </div>
       </div>
