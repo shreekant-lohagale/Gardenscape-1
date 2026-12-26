@@ -1,134 +1,576 @@
+'use client';
+
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight, Instagram } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  MessageCircle,
+  ArrowUpRight,
+  ArrowRight,
+  ArrowUp,
+  Instagram,
+  Copy,
+  Check,
+  Sparkles,
+  Leaf,
+  Compass,
+  ShieldCheck,
+} from 'lucide-react';
 import { GardenscapeLogo } from '@/components/brand/GardenscapeLogo';
 import { CONTACT } from '@/data/contact';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { getGmailComposeUrl } from '@/lib/email';
+
+const EXPLORE_LINKS = [
+  { label: 'Spaces Showcase', href: '/#showcase' },
+  { label: 'Shop & Services', href: '/shop', featured: true },
+  { label: 'Blueprint to Bloom', href: '/#blueprint-to-bloom' },
+  { label: '4-Step Process', href: '/#process' },
+  { label: 'Book Consultation', href: '/#contact' },
+];
+
+const SOLUTION_LINKS = [
+  { label: 'Landscape Architecture & Planning', href: '/#blueprint-to-bloom' },
+  { label: 'Turnkey Landscape Execution', href: '/#showcase' },
+  { label: 'Garden Maintenance (AMC)', href: '/#process' },
+  { label: 'Indoor, Outdoor & Wholesale Plants', href: '/shop' },
+  { label: 'Architectural Pots & Planters', href: '/shop' },
+  { label: 'Soil, Cocopeat & Organic Manure', href: '/shop' },
+];
+
+const FOOTER_TRUST_PILLS = [
+  { icon: Compass, text: 'End-to-End Turnkey Studio' },
+  { icon: Leaf, text: 'Acclimatized Nursery Stock' },
+  { icon: ShieldCheck, text: 'Custom Project Quotes' },
+];
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  // GSAP ScrollTrigger Choreography: Pre-footer reveal, staggered columns, rotating seal & giant wordmark lift
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      gsap.from('.gs-footer-cta-line', {
+        yPercent: 112,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gs-footer-cta',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('.gs-footer-col', {
+        y: 28,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gs-footer-grid',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('.gs-footer-wordmark', {
+        y: 44,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gs-footer-wordmark',
+          start: 'top 95%',
+          once: true,
+        },
+      });
+
+      gsap.to('.gs-footer-seal', {
+        rotation: 360,
+        duration: 28,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      gsap.to('.gs-footer-bg-contours', {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: true,
+        },
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleCopy = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
+    } catch {
+      // Ignore silently if clipboard is unavailable
+    }
+  };
+
+  const handleSpotlightMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const primaryWaUrl = getWhatsAppUrl(
+    CONTACT.wa1,
+    'Hello Gardenscape Agritech! I would like to connect regarding a landscaping project or nursery order.'
+  );
+  const secondaryWaUrl = getWhatsAppUrl(
+    CONTACT.wa2,
+    'Hello Gardenscape Agritech! I would like to connect regarding a landscaping project or nursery order.'
+  );
+  const gmailComposeUrl = getGmailComposeUrl(
+    CONTACT.email,
+    'Project & Supply Inquiry — Gardenscape Agritech',
+    'Hello Gardenscape Agritech,\n\nI would like to discuss a landscape project or nursery supply requirement.\n'
+  );
+
   return (
-    <footer className="bg-[#1A3A27] text-[#F5F2E9] border-t border-[#D5A04B]/25">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Column */}
-          <div className="lg:col-span-5 space-y-5">
-            <GardenscapeLogo variant="horizontal" theme="dark" />
-            <p className="text-sm text-[#F5F2E9]/75 max-w-md leading-relaxed">
-              Where Nature Meets Innovation. Turnkey landscape design &amp; execution, curated retail &amp; wholesale plants, architectural planters, and organic growing media—all under one roof.
-            </p>
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 border border-[#D5A04B]/30 text-xs font-semibold text-[#D5A04B]">
-              <span>From Blueprint to Bloom</span>
-              <span className="text-[#F5F2E9]/80">• Turnkey Landscaping</span>
-            </div>
+    <footer
+      ref={footerRef}
+      className="gs-grain relative overflow-hidden bg-gradient-to-b from-[#152E20] via-[#13291D] to-[#0D1D14] text-[#F5F2E9] border-t border-[#D5A04B]/30"
+    >
+      {/* Top Metallic Ochre Accent Line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D5A04B]/80 to-transparent"
+      />
+
+      {/* Ambient Botanical Glow Orbs & Topographic Architectural Contours */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#829B45]/10 blur-[130px]" />
+        <div className="absolute bottom-16 -right-24 w-[500px] h-[500px] rounded-full bg-[#D5A04B]/10 blur-[140px]" />
+
+        <svg
+          className="gs-footer-bg-contours absolute inset-0 w-full h-full opacity-[0.06] text-[#F5F2E9]"
+          viewBox="0 0 1440 820"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path
+            d="M-80 190 C 310 70, 590 330, 980 180 C 1220 90, 1380 190, 1520 140"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M-80 540 C 340 420, 680 680, 1080 510 C 1280 430, 1400 520, 1520 480"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <line x1="160" y1="0" x2="160" y2="820" stroke="currentColor" strokeDasharray="4 10" />
+          <line x1="1280" y1="0" x2="1280" y2="820" stroke="currentColor" strokeDasharray="4 10" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10">
+        {/* ================================================================
+            PRE-FOOTER ARCHITECTURAL CTA BANNER (UIVERSE SPOTLIGHT CARD)
+        ================================================================ */}
+        <div
+          onMouseMove={handleSpotlightMove}
+          className="gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden"
+        >
+          {/* Subtle Architectural Grid Backdrop */}
+          <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true">
+            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern
+                  id="footer-cta-grid"
+                  width="32"
+                  height="32"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M 32 0 L 0 0 0 32"
+                    fill="none"
+                    stroke="#F5F2E9"
+                    strokeWidth="0.6"
+                  />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#footer-cta-grid)" />
+            </svg>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-3 space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
-              Explore
-            </p>
-            <ul className="space-y-2.5 text-sm text-[#F5F2E9]/85">
-              <li>
-                <Link href="/#showcase" className="hover:text-[#D5A04B] transition-colors">
-                  Spaces Showcase
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F5F2E9]/8 border border-[#D5A04B]/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
+                <span className="uiverse-pulse-dot" />
+                <span>Start Your Living Architecture</span>
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold text-[#F5F2E9] leading-[1.06] tracking-tight">
+                <span className="gs-reveal-mask block">
+                  <span className="gs-footer-cta-line block">
+                    Ready to Move Your Space From
+                  </span>
+                </span>
+                <span className="gs-reveal-mask block">
+                  <span className="gs-footer-cta-line block">
+                    Blueprint to{' '}
+                    <span className="italic font-medium text-[#D5A04B]">Bloom?</span>
+                  </span>
+                </span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#F5F2E9]/74 max-w-2xl leading-relaxed">
+                Whether you are planning a private courtyard, a resort landscape, or a wholesale
+                nursery order, our team handles design, sourcing, execution, and long-term care.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href={primaryWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="uiverse-btn-whatsapp group px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Chat on WhatsApp</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+
+                <Link
+                  href="/#contact"
+                  className="uiverse-btn-primary px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#D5A04B]/45"
+                >
+                  <Sparkles className="w-4 h-4 text-[#D5A04B]" />
+                  <span>Book Consultation</span>
                 </Link>
-              </li>
-              <li>
+
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-1 hover:text-[#D5A04B] transition-colors font-semibold"
+                  className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-xl bg-[#F5F2E9]/8 hover:bg-[#F5F2E9]/16 border border-[#F5F2E9]/18 text-xs sm:text-sm font-semibold text-[#F5F2E9] transition-colors"
                 >
-                  <span>Shop &amp; Services</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#D5A04B]" />
+                  <span>Browse Catalog</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#D5A04B]" />
                 </Link>
-              </li>
-              <li>
-                <Link href="/#blueprint-to-bloom" className="hover:text-[#D5A04B] transition-colors">
-                  Blueprint to Bloom
-                </Link>
-              </li>
-              <li>
-                <Link href="/#process" className="hover:text-[#D5A04B] transition-colors">
-                  4-Step Process
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contact" className="hover:text-[#D5A04B] transition-colors">
-                  Book Consultation
-                </Link>
-              </li>
-            </ul>
-          </div>
+              </div>
+            </div>
 
-          {/* Direct Contact & Connect */}
-          <div className="lg:col-span-4 space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
-              Connect
-            </p>
-            <div className="space-y-3 text-sm">
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="flex items-center gap-3 text-[#F5F2E9]/90 hover:text-[#D5A04B] transition-colors"
+            {/* Right Rotating Botanical Studio Seal */}
+            <div className="lg:col-span-4 hidden sm:flex lg:justify-end items-center">
+              <motion.a
+                href="/#contact"
+                whileHover={{ scale: 1.07 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative flex items-center justify-center w-32 h-32 rounded-full bg-[#0E2016]/90 border border-[#D5A04B]/45 shadow-2xl"
+                aria-label="Start a project with Gardenscape Agritech"
               >
-                <Mail className="w-4 h-4 text-[#D5A04B] shrink-0" />
-                <span className="truncate">{CONTACT.email}</span>
-              </a>
+                <svg
+                  viewBox="0 0 100 100"
+                  className="gs-footer-seal w-28 h-28 text-[#F5F2E9]/90"
+                >
+                  <defs>
+                    <path
+                      id="gsFooterSealPath"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-current text-[7.8px] font-bold uppercase tracking-[0.23em]">
+                    <textPath href="#gsFooterSealPath">
+                      • GARDENSCAΡE AGRITECH • EST. TURNKEY
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="absolute inset-0 flex flex-col items-center justify-center">
+                  <ArrowUpRight className="w-6 h-6 text-[#D5A04B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </motion.a>
+            </div>
+          </div>
+        </div>
 
-              <div className="flex items-center justify-between gap-2">
-                <a
-                  href={`tel:+91${CONTACT.phone1Raw}`}
-                  className="flex items-center gap-3 text-[#F5F2E9]/90 hover:text-[#D5A04B] transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#A7D397] shrink-0" />
-                  <span>{CONTACT.phone1Display} (Primary)</span>
-                </a>
-                <a
-                  href={getWhatsAppUrl(
-                    CONTACT.wa1,
-                    'Hello Gardenscape Agritech! I would like to connect regarding a project or order.'
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-1.5 rounded-lg bg-[#25D366]/20 text-[#6EE79A] hover:bg-[#25D366]/35 transition-colors"
-                  aria-label="WhatsApp Primary Desk"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                </a>
-              </div>
+        {/* ================================================================
+            MAIN 4-COLUMN ARCHITECTURAL FOOTER GRID
+        ================================================================ */}
+        <div className="gs-footer-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Column 1: Brand & Ethos */}
+          <div className="gs-footer-col lg:col-span-4 space-y-5">
+            <Link
+              href="/"
+              className="inline-block focus:outline-none transition-transform duration-300 hover:scale-[1.02]"
+            >
+              <GardenscapeLogo variant="horizontal" theme="dark" />
+            </Link>
 
-              <div className="flex items-center justify-between gap-2">
-                <a
-                  href={`tel:+91${CONTACT.phone2Raw}`}
-                  className="flex items-center gap-3 text-[#F5F2E9]/90 hover:text-[#D5A04B] transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#F4A261] shrink-0" />
-                  <span>{CONTACT.phone2Display} (Secondary)</span>
-                </a>
-                <a
-                  href={getWhatsAppUrl(
-                    CONTACT.wa2,
-                    'Hello Gardenscape Agritech! I would like to connect regarding a project or order.'
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-1.5 rounded-lg bg-[#25D366]/20 text-[#6EE79A] hover:bg-[#25D366]/35 transition-colors"
-                  aria-label="WhatsApp Secondary Desk"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                </a>
-              </div>
+            <p className="text-sm text-[#F5F2E9]/75 max-w-sm leading-relaxed">
+              Where Nature Meets Innovation. Turnkey landscape design &amp; execution, curated
+              retail &amp; wholesale plants, architectural planters, and organic growing
+              media—all under one roof.
+            </p>
 
-              <a
+            {/* Trust Micro-Pills */}
+            <div className="flex flex-wrap gap-2">
+              {FOOTER_TRUST_PILLS.map((pill) => {
+                const Icon = pill.icon;
+                return (
+                  <span
+                    key={pill.text}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 text-[11px] font-semibold text-[#F5F2E9]/85"
+                  >
+                    <Icon className="w-3.5 h-3.5 text-[#D5A04B]" />
+                    <span>{pill.text}</span>
+                  </span>
+                );
+              })}
+            </div>
+
+            {/* Signature Instagram Showcase Pill */}
+            <div className="pt-1">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 href={CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/8 border border-white/15 text-xs font-semibold text-[#F5F2E9] hover:border-[#D5A04B] hover:text-[#D5A04B] transition-colors"
+                className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#F5F2E9]/[0.07] hover:bg-[#F5F2E9]/[0.13] border border-[#D5A04B]/35 text-xs font-semibold text-[#F5F2E9] transition-all"
               >
-                <Instagram className="w-4 h-4 text-[#D5A04B]" />
-                <span>{CONTACT.instagramHandle}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+                <span className="w-7 h-7 rounded-lg bg-[#D5A04B]/20 text-[#D5A04B] flex items-center justify-center">
+                  <Instagram className="w-4 h-4" />
+                </span>
+                <div className="text-left">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#D5A04B] font-bold">
+                    Follow Our Work
+                  </p>
+                  <p className="text-xs font-semibold text-white group-hover:text-[#D5A04B] transition-colors">
+                    {CONTACT.instagramHandle}
+                  </p>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[#D5A04B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </motion.a>
+            </div>
+          </div>
 
-              <div className="flex items-center gap-3 text-[#F5F2E9]/70 pt-1">
+          {/* Column 2: Explore Navigation */}
+          <div className="gs-footer-col lg:col-span-2 space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D5A04B]">
+              Explore
+            </p>
+            <ul className="space-y-3 text-sm text-[#F5F2E9]/82">
+              {EXPLORE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 hover:text-[#D5A04B] transition-colors"
+                  >
+                    <span className={item.featured ? 'font-semibold text-[#F5F2E9] group-hover:text-[#D5A04B]' : ''}>
+                      {item.label}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#D5A04B] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Core Solutions */}
+          <div className="gs-footer-col lg:col-span-3 space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D5A04B]">
+              What We Offer
+            </p>
+            <ul className="space-y-3 text-sm text-[#F5F2E9]/78">
+              {SOLUTION_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 hover:text-[#F5F2E9] transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#829B45] transition-transform duration-300 group-hover:scale-125 group-hover:bg-[#D5A04B]" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Direct Contact & WhatsApp Desks */}
+          <div className="gs-footer-col lg:col-span-3 space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D5A04B]">
+              Connect Directly
+            </p>
+
+            <div className="space-y-2.5 text-xs sm:text-sm">
+              {/* Email Card (Gmail Web Compose + Copy) */}
+              <div className="p-3 rounded-2xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 hover:border-[#D5A04B]/45 transition-colors flex items-center justify-between gap-2">
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 min-w-0 flex-1 group"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#D5A04B]/18 text-[#D5A04B] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D5A04B]">
+                      Email Studio
+                    </p>
+                    <p className="text-xs font-semibold text-[#F5F2E9] truncate group-hover:text-[#D5A04B] transition-colors">
+                      {CONTACT.email}
+                    </p>
+                  </div>
+                </a>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => handleCopy(CONTACT.email, 'email')}
+                  className="p-2 rounded-lg bg-[#F5F2E9]/10 hover:bg-[#D5A04B] hover:text-[#152E20] text-[#F5F2E9] transition-colors shrink-0"
+                  aria-label="Copy Email Address"
+                  title="Copy Email"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copiedKey === 'email' ? (
+                      <motion.span
+                        key="check"
+                        initial={{ scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.6, opacity: 0 }}
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.6, opacity: 0 }}
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+
+              {/* Primary Phone Desk */}
+              <div className="p-3 rounded-2xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 hover:border-[#829B45]/50 transition-colors flex items-center justify-between gap-2">
+                <a
+                  href={`tel:+91${CONTACT.phone1Raw}`}
+                  className="flex items-center gap-2.5 min-w-0 flex-1 group"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#829B45]/22 text-[#B6D984] flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#B6D984]">
+                      Primary Desk
+                    </p>
+                    <p className="text-xs font-semibold text-[#F5F2E9] group-hover:text-[#D5A04B] transition-colors">
+                      {CONTACT.phone1Display}
+                    </p>
+                  </div>
+                </a>
+                <div className="flex items-center gap-1 shrink-0">
+                  <motion.a
+                    whileHover={{ scale: 1.07 }}
+                    whileTap={{ scale: 0.92 }}
+                    href={primaryWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366] text-[#6EE79A] hover:text-[#0E2016] transition-colors"
+                    aria-label="WhatsApp Primary Desk"
+                    title="WhatsApp Primary Desk"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                  </motion.a>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => handleCopy(CONTACT.phone1Raw, 'p1')}
+                    className="p-2 rounded-lg bg-[#F5F2E9]/10 hover:bg-[#D5A04B] hover:text-[#152E20] text-[#F5F2E9] transition-colors"
+                    aria-label="Copy Primary Phone"
+                    title="Copy Number"
+                  >
+                    {copiedKey === 'p1' ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Secondary Phone Desk */}
+              <div className="p-3 rounded-2xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 hover:border-[#D5A04B]/50 transition-colors flex items-center justify-between gap-2">
+                <a
+                  href={`tel:+91${CONTACT.phone2Raw}`}
+                  className="flex items-center gap-2.5 min-w-0 flex-1 group"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#D5A04B]/22 text-[#F0C173] flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#F0C173]">
+                      Secondary Desk
+                    </p>
+                    <p className="text-xs font-semibold text-[#F5F2E9] group-hover:text-[#D5A04B] transition-colors">
+                      {CONTACT.phone2Display}
+                    </p>
+                  </div>
+                </a>
+                <div className="flex items-center gap-1 shrink-0">
+                  <motion.a
+                    whileHover={{ scale: 1.07 }}
+                    whileTap={{ scale: 0.92 }}
+                    href={secondaryWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366] text-[#6EE79A] hover:text-[#0E2016] transition-colors"
+                    aria-label="WhatsApp Secondary Desk"
+                    title="WhatsApp Secondary Desk"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                  </motion.a>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => handleCopy(CONTACT.phone2Raw, 'p2')}
+                    className="p-2 rounded-lg bg-[#F5F2E9]/10 hover:bg-[#D5A04B] hover:text-[#152E20] text-[#F5F2E9] transition-colors"
+                    aria-label="Copy Secondary Phone"
+                    title="Copy Number"
+                  >
+                    {copiedKey === 'p2' ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Location Row */}
+              <div className="flex items-center gap-2.5 px-2 pt-1.5 text-xs text-[#F5F2E9]/72">
                 <MapPin className="w-4 h-4 text-[#D5A04B] shrink-0" />
                 <span>{CONTACT.location}</span>
               </div>
@@ -136,11 +578,39 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5F2E9]/65">
+        {/* ================================================================
+            OVERSIZED EDITORIAL BRAND SIGNATURE WORDMARK
+        ================================================================ */}
+        <div
+          aria-hidden="true"
+          className="gs-footer-wordmark mt-14 sm:mt-16 pt-6 border-t border-[#F5F2E9]/10 select-none overflow-hidden text-center"
+        >
+          <p className="font-serif font-semibold tracking-[0.14em] uppercase text-[clamp(2.5rem,9.8vw,8.25rem)] leading-[0.88] bg-gradient-to-b from-[#F5F2E9]/22 via-[#F5F2E9]/10 to-transparent bg-clip-text text-transparent">
+            GARDENSCAPE
+          </p>
+        </div>
+
+        {/* ================================================================
+            BOTTOM LEGAL BAR + TACTILE BACK-TO-TOP CONTROL
+        ================================================================ */}
+        <div className="mt-6 pt-6 border-t border-[#F5F2E9]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F2E9]/65">
           <p>© {new Date().getFullYear()} GARDENSCAPE AGRITECH. All rights reserved.</p>
-          <p className="text-[#D5A04B] font-medium">
+
+          <p className="text-[#D5A04B] font-medium text-center">
             Where Nature Meets Innovation — From Blueprint to Bloom.
           </p>
+
+          <motion.button
+            type="button"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.94 }}
+            onClick={scrollToTop}
+            className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F2E9]/[0.07] hover:bg-[#D5A04B] hover:text-[#152E20] border border-[#F5F2E9]/15 hover:border-[#D5A04B] text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5F2E9] transition-colors"
+            aria-label="Back to top"
+          >
+            <span>Top</span>
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+          </motion.button>
         </div>
       </div>
     </footer>
