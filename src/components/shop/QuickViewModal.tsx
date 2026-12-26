@@ -137,7 +137,10 @@ export function QuickViewModal() {
     if (!quickViewItem) return '';
     return buildWhatsAppMessage(
       {
-        name: isProduct ? 'Quick View Product Quote' : 'Quick View Service Quote',
+        name:
+          quickViewItem.type === 'product'
+            ? 'Quick View Product Quote'
+            : 'Quick View Service Quote',
         phone: 'Will share on chat',
         email: '',
         city: '',
@@ -145,7 +148,7 @@ export function QuickViewModal() {
       },
       clientType,
       [quickViewItem.name],
-      isProduct
+      quickViewItem.type === 'product'
         ? [
             {
               id: quickViewItem.id,
@@ -161,7 +164,7 @@ export function QuickViewModal() {
   };
 
   const handleAddToBag = () => {
-    if (!quickViewItem) return;
+    if (!quickViewItem || quickViewItem.type !== 'product') return;
     addToBag(quickViewItem, activeVariant, qty);
     setJustAdded(true);
     setTimeout(() => {

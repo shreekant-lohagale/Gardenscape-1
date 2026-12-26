@@ -118,6 +118,7 @@ export function ProductCard({ item }: ProductCardProps) {
   };
 
   const handleAddToBag = () => {
+    if (item.type !== 'product') return;
     addToBag(item);
   };
 

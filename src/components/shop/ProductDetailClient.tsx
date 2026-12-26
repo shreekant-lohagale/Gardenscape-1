@@ -285,6 +285,7 @@ export function ProductDetailClient({ item, relatedItems }: ProductDetailClientP
   };
 
   const handleAddToBag = () => {
+    if (item.type !== 'product') return;
     addToBag(item, selectedVariant, qty);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1800);
@@ -297,7 +298,7 @@ export function ProductDetailClient({ item, relatedItems }: ProductDetailClientP
 
     return buildWhatsAppMessage(
       {
-        name: isProduct ? 'Instant Product Quote' : 'Instant Service Quote',
+        name: item.type === 'product' ? 'Instant Product Quote' : 'Instant Service Quote',
         phone: 'Will share on chat',
         email: '',
         city: '',
@@ -305,7 +306,7 @@ export function ProductDetailClient({ item, relatedItems }: ProductDetailClientP
       },
       clientType,
       [item.name],
-      isProduct
+      item.type === 'product'
         ? [
             {
               id: item.id,
