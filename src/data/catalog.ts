@@ -130,8 +130,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Ready-to-Use Potting Mix',
-    image:
-      'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80',
+    image: '/images/enriched-garden-soil.png',
     description:
       'Screened, pH-balanced, nutrient-rich potting and garden soil engineered for vigorous root growth.',
     variants: ['10 kg Bag', '25 kg Bag', 'Bulk Tractor / Ton'],
@@ -147,8 +146,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Low-EC Organic Block',
-    image:
-      'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80',
+    image: '/images/washed-cocopeat-blocks.png',
     description:
       'Triple-washed, low-EC organic cocopeat that expands up to 75L and retains optimal root moisture.',
     variants: ['5 kg Single Block', '25 kg Pack (5 Blocks)', 'Bulk Nursery Lot'],
@@ -164,8 +162,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Organic Vermicompost',
-    image:
-      'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=800&q=80',
+    image: '/images/organic-manure-compost.png',
     description:
       'Odor-free vermicompost and aged organic manure packed with beneficial microbes for lush foliage.',
     variants: ['10 kg Bag', '25 kg Sack', 'Bulk Farm Supply'],
