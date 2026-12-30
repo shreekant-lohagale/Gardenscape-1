@@ -7,6 +7,7 @@ import { QuickActionDock } from '@/components/layout/QuickActionDock';
 import { CartDrawer } from '@/components/shop/CartDrawer';
 import { QuickViewModal } from '@/components/shop/QuickViewModal';
 import { Toast } from '@/components/ui/Toast';
+import { CONTACT } from '@/data/contact';
 import './globals.css';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -22,12 +23,40 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-plus-jakarta-sans',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscape-1.vercel.app';
 const SITE_TITLE = 'GARDENSCAPE AGRITECH — Where Nature Meets Innovation';
 const SITE_DESCRIPTION =
   'Turnkey landscape architecture, garden execution, wholesale & retail plant nursery, designer planters, and organic growing media in Pune & across India.';
 
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'Gardenscape Agritech',
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
+  telephone: CONTACT.phone1Display,
+  email: CONTACT.email,
+  sameAs: [CONTACT.instagramUrl],
+  areaServed: [
+    'Pune',
+    'Hinjawadi',
+    'Wakad',
+    'Baner',
+    'Balewadi',
+    'Aundh',
+    'Pimple Saudagar',
+    'Pimpri-Chinchwad',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pune',
+    addressRegion: 'MH',
+    addressCountry: 'IN',
+  },
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscape-1.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {
@@ -49,6 +78,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F5F2E9] text-[#1A2820] antialiased selection:bg-[#1A3A27] selection:text-[#F5F2E9]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         <CartProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

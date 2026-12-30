@@ -33,7 +33,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'showcase', label: 'Showcase', mobileLabel: 'Project Showcase', href: '/#showcase' },
   { id: 'shop', label: 'Shop', mobileLabel: 'Plants & Supplies', href: '/shop' },
-  { id: 'blueprint', label: 'Blueprint', mobileLabel: 'Blueprint to Bloom', href: '/#blueprint-to-bloom' },
+  { id: 'estimator', label: 'Estimator', mobileLabel: 'Cost Estimator', href: '/estimator' },
   { id: 'process', label: 'Process', mobileLabel: 'Our Process', href: '/#process' },
   { id: 'contact', label: 'Contact', mobileLabel: 'Book Consultation', href: '/#contact' },
 ];
@@ -64,6 +64,8 @@ export function Navbar() {
   useEffect(() => {
     if (pathname?.startsWith('/shop')) {
       setActiveNav('shop');
+    } else if (pathname?.startsWith('/estimator')) {
+      setActiveNav('estimator');
     } else {
       setActiveNav('showcase');
     }
