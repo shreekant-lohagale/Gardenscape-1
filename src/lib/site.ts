@@ -1,6 +1,25 @@
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscapeagritech.vercel.app'
-).replace(/\/$/, '');
+const DEFAULT_SITE_URL = 'https://gardenscapeagritech.vercel.app';
+
+function resolveSiteUrl(raw?: string): string {
+  const cleaned = raw
+    ?.trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\/+$/, '');
+
+  if (!cleaned) return DEFAULT_SITE_URL;
+
+  const candidate = /^https?:\/\//i.test(cleaned)
+    ? cleaned
+    : `https://${cleaned}`;
+
+  try {
+    return new URL(candidate).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE_NAME = 'GARDENSCAPE AGRITECH';
 
