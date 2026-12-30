@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { CartProvider } from '@/context/CartContext';
 import { Navbar } from '@/components/layout/Navbar';
@@ -7,7 +7,16 @@ import { QuickActionDock } from '@/components/layout/QuickActionDock';
 import { CartDrawer } from '@/components/shop/CartDrawer';
 import { QuickViewModal } from '@/components/shop/QuickViewModal';
 import { Toast } from '@/components/ui/Toast';
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { CONTACT } from '@/data/contact';
+import {
+  PUNE_SERVICE_AREAS,
+  SITE_ADDRESS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/lib/site';
 import './globals.css';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -23,46 +32,32 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-plus-jakarta-sans',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscapeagritech.vercel.app';
-const SITE_TITLE = 'GARDENSCAPE AGRITECH — Where Nature Meets Innovation';
-const SITE_DESCRIPTION =
-  'Turnkey landscape architecture, garden execution, wholesale & retail plant nursery, designer planters, and organic growing media in Pune & across India.';
-
-const localBusinessJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
-  name: 'Gardenscape Agritech',
-  description: SITE_DESCRIPTION,
-  url: SITE_URL,
-  telephone: CONTACT.phone1Display,
-  email: CONTACT.email,
-  sameAs: [CONTACT.instagramUrl],
-  areaServed: [
-    'Pune',
-    'Hinjawadi',
-    'Wakad',
-    'Baner',
-    'Balewadi',
-    'Aundh',
-    'Pimple Saudagar',
-    'Pimpri-Chinchwad',
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Pune',
-    addressRegion: 'MH',
-    addressCountry: 'IN',
-  },
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#152E20',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  keywords: [
+    'landscaping Pune',
+    'turnkey landscape execution Pune',
+    'garden maintenance AMC Pune',
+    'wholesale plant nursery Pune',
+    'architectural planters Pune',
+    'Gardenscape Agritech',
+  ],
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    siteName: 'GARDENSCAPE AGRITECH',
+    siteName: SITE_NAME,
     locale: 'en_IN',
     type: 'website',
     url: '/',
@@ -74,14 +69,43 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'Gardenscape Agritech',
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
+  telephone: CONTACT.phone1Display,
+  email: CONTACT.email,
+  sameAs: [CONTACT.instagramUrl],
+  areaServed: PUNE_SERVICE_AREAS.map((area) => ({
+    '@type': 'Place',
+    name: area,
+  })),
+  address: {
+    '@type': 'PostalAddress',
+    ...(SITE_ADDRESS.streetAddress ? { streetAddress: SITE_ADDRESS.streetAddress } : {}),
+    ...(SITE_ADDRESS.postalCode ? { postalCode: SITE_ADDRESS.postalCode } : {}),
+    addressLocality: SITE_ADDRESS.addressLocality,
+    addressRegion: SITE_ADDRESS.addressRegion,
+    addressCountry: SITE_ADDRESS.addressCountry,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-[#F5F2E9] text-[#1A2820] antialiased selection:bg-[#1A3A27] selection:text-[#F5F2E9]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
+        <GoogleAnalytics />
         <CartProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

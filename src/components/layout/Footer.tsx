@@ -21,6 +21,7 @@ import {
   Leaf,
   Compass,
   ShieldCheck,
+  ChevronDown,
 } from 'lucide-react';
 import { GardenscapeLogo } from '@/components/brand/GardenscapeLogo';
 import { CONTACT } from '@/data/contact';
@@ -32,15 +33,15 @@ const EXPLORE_LINKS = [
   { label: 'Cost Estimator', href: '/estimator', featured: true },
   { label: 'Plant & Planter Finder', href: '/plant-finder' },
   { label: 'Shop & Services', href: '/shop' },
-  { label: 'About Gardenscape', href: '/about' },
+  { label: 'About & Pune Zones', href: '/about' },
 ];
 
 const SOLUTION_LINKS = [
   { label: 'Turnkey Landscape Execution', href: '/services/turnkey-landscaping' },
   { label: 'Garden Maintenance (AMC)', href: '/services/garden-maintenance-amc' },
-  { label: 'Wholesale Nursery & B2B Supply', href: '/wholesale-nursery' },
-  { label: 'Plant & Planter Matcher', href: '/plant-finder' },
-  { label: 'Indoor, Outdoor & Pots Catalog', href: '/shop' },
+  { label: 'Wholesale Nursery Supply', href: '/wholesale-nursery' },
+  { label: 'Landscape Architecture (MPLA)', href: '/projects' },
+  { label: 'Indoor, Outdoor & Planters', href: '/shop' },
   { label: 'Soil, Cocopeat & Organic Manure', href: '/shop' },
 ];
 
@@ -50,32 +51,42 @@ const FOOTER_TRUST_PILLS = [
   { icon: ShieldCheck, text: 'Custom Project Quotes' },
 ];
 
+type MobileAccordionKey = 'explore' | 'solutions' | 'connect' | null;
+
 export function Footer() {
   const pathname = usePathname();
   const isHome = pathname === '/';
+
   const footerRef = useRef<HTMLElement | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [openAccordion, setOpenAccordion] = useState<MobileAccordionKey>(null);
 
-  // GSAP ScrollTrigger Choreography: staggered columns, rotating seal & giant wordmark lift
+  // Main GSAP ScrollTrigger Choreography
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(min-width: 1024px)',
+      () => {
+        gsap.from('.gs-footer-col', {
+          y: 28,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.gs-footer-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      },
+      footerRef
+    );
 
     const ctx = gsap.context(() => {
-
-      gsap.from('.gs-footer-col', {
-        y: 28,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.gs-footer-grid',
-          start: 'top 86%',
-          once: true,
-        },
-      });
-
       gsap.from('.gs-footer-wordmark', {
         y: 44,
         opacity: 0,
@@ -108,9 +119,13 @@ export function Footer() {
       });
     }, footerRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
+  // Pre-footer CTA headline animation (matches visibility: Desktop always, Mobile on inner pages)
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -161,6 +176,10 @@ export function Footer() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleAccordion = (key: Exclude<MobileAccordionKey, null>) => {
+    setOpenAccordion((prev) => (prev === key ? null : key));
   };
 
   const primaryWaUrl = getWhatsAppUrl(
@@ -214,17 +233,16 @@ export function Footer() {
         </svg>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-18 pb-28 lg:pb-10">
         {/* ================================================================
-            PRE-FOOTER ARCHITECTURAL CTA BANNER (UIVERSE SPOTLIGHT CARD)
+            PRE-FOOTER ARCHITECTURAL CTA BANNER (Hidden on Mobile Home Only)
         ================================================================ */}
         <div
           onMouseMove={handleSpotlightMove}
-          className={`gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden ${
+          className={`gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-12 lg:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden ${
             isHome ? 'hidden lg:block' : ''
           }`}
         >
-          {/* Subtle Architectural Grid Backdrop */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -285,11 +303,11 @@ export function Footer() {
                 </a>
 
                 <Link
-                  href="/#contact"
+                  href="/estimator"
                   className="uiverse-btn-primary px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#D5A04B]/45"
                 >
                   <Sparkles className="w-4 h-4 text-[#D5A04B]" />
-                  <span>Book Consultation</span>
+                  <span>Cost Estimator</span>
                 </Link>
 
                 <Link
@@ -336,9 +354,198 @@ export function Footer() {
         </div>
 
         {/* ================================================================
-            MAIN 4-COLUMN ARCHITECTURAL FOOTER GRID
+            MOBILE APPLE-STYLE ACCORDION FOOTER (< 1024px)
         ================================================================ */}
-        <div className="gs-footer-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="lg:hidden space-y-6">
+          {/* Compact Brand Row */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <Link href="/" className="inline-block focus:outline-none">
+                <GardenscapeLogo variant="horizontal" theme="dark" />
+              </Link>
+
+              <a
+                href={CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F5F2E9]/[0.07] border border-[#D5A04B]/35 text-[11px] font-semibold text-[#F5F2E9] active:scale-95 transition-transform"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#D5A04B]" />
+                <span>Instagram</span>
+              </a>
+            </div>
+
+            <p className="text-xs text-[#F5F2E9]/72 leading-relaxed">
+              Turnkey landscape design &amp; execution, wholesale &amp; retail nursery, planters,
+              and organic growing media across Pune.
+            </p>
+          </div>
+
+          {/* 3 Collapsible Accordions */}
+          <div className="divide-y divide-[#F5F2E9]/12 border-y border-[#F5F2E9]/12">
+            {/* Accordion 1: Explore */}
+            <div>
+              <button
+                type="button"
+                onClick={() => toggleAccordion('explore')}
+                aria-expanded={openAccordion === 'explore'}
+                className="w-full py-3.5 flex items-center justify-between text-left"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
+                  Explore
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#F5F2E9]/70 transition-transform duration-300 ${
+                    openAccordion === 'explore' ? 'rotate-180 text-[#D5A04B]' : ''
+                  }`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {openAccordion === 'explore' && (
+                  <motion.ul
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24 }}
+                    className="overflow-hidden pb-4 space-y-2.5 text-sm text-[#F5F2E9]/85"
+                  >
+                    {EXPLORE_LINKS.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          className="flex items-center justify-between py-0.5 hover:text-[#D5A04B]"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#D5A04B]/80" />
+                        </Link>
+                      </li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Accordion 2: What We Offer */}
+            <div>
+              <button
+                type="button"
+                onClick={() => toggleAccordion('solutions')}
+                aria-expanded={openAccordion === 'solutions'}
+                className="w-full py-3.5 flex items-center justify-between text-left"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
+                  What We Offer
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#F5F2E9]/70 transition-transform duration-300 ${
+                    openAccordion === 'solutions' ? 'rotate-180 text-[#D5A04B]' : ''
+                  }`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {openAccordion === 'solutions' && (
+                  <motion.ul
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24 }}
+                    className="overflow-hidden pb-4 space-y-2.5 text-sm text-[#F5F2E9]/82"
+                  >
+                    {SOLUTION_LINKS.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          className="flex items-center gap-2 py-0.5 hover:text-[#D5A04B]"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#829B45]" />
+                          <span>{item.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Accordion 3: Connect Directly */}
+            <div>
+              <button
+                type="button"
+                onClick={() => toggleAccordion('connect')}
+                aria-expanded={openAccordion === 'connect'}
+                className="w-full py-3.5 flex items-center justify-between text-left"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
+                  Connect Directly
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#F5F2E9]/70 transition-transform duration-300 ${
+                    openAccordion === 'connect' ? 'rotate-180 text-[#D5A04B]' : ''
+                  }`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {openAccordion === 'connect' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24 }}
+                    className="overflow-hidden pb-4 space-y-2.5 text-xs"
+                  >
+                    <div className="p-3 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 flex items-center justify-between gap-2">
+                      <a href={`tel:+91${CONTACT.phone1Raw}`} className="font-semibold text-[#F5F2E9]">
+                        Primary: {CONTACT.phone1Display}
+                      </a>
+                      <a
+                        href={primaryWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1 rounded-lg bg-[#25D366]/20 text-[#6EE79A] font-bold"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 flex items-center justify-between gap-2">
+                      <a href={`tel:+91${CONTACT.phone2Raw}`} className="font-semibold text-[#F5F2E9]">
+                        Secondary: {CONTACT.phone2Display}
+                      </a>
+                      <a
+                        href={secondaryWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1 rounded-lg bg-[#25D366]/20 text-[#6EE79A] font-bold"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+
+                    <a
+                      href={gmailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 p-3 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 font-semibold text-[#F5F2E9]"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#D5A04B] shrink-0" />
+                      <span className="truncate">{CONTACT.email}</span>
+                    </a>
+
+                    <div className="flex items-center gap-2 px-1 pt-1 text-[#F5F2E9]/70">
+                      <MapPin className="w-3.5 h-3.5 text-[#D5A04B] shrink-0" />
+                      <span>{CONTACT.location}</span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* ================================================================
+            MAIN 4-COLUMN ARCHITECTURAL FOOTER GRID (DESKTOP 1024px+ UNCHANGED)
+        ================================================================ */}
+        <div className="gs-footer-grid hidden lg:grid lg:grid-cols-12 gap-8">
           {/* Column 1: Brand & Ethos */}
           <div className="gs-footer-col lg:col-span-4 space-y-5">
             <Link
@@ -408,7 +615,13 @@ export function Footer() {
                     href={item.href}
                     className="group inline-flex items-center gap-1.5 hover:text-[#D5A04B] transition-colors"
                   >
-                    <span className={item.featured ? 'font-semibold text-[#F5F2E9] group-hover:text-[#D5A04B]' : ''}>
+                    <span
+                      className={
+                        item.featured
+                          ? 'font-semibold text-[#F5F2E9] group-hover:text-[#D5A04B]'
+                          : ''
+                      }
+                    >
                       {item.label}
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#D5A04B] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
@@ -445,7 +658,7 @@ export function Footer() {
             </p>
 
             <div className="space-y-2.5 text-xs sm:text-sm">
-              {/* Email Card (Gmail Web Compose + Copy) */}
+              {/* Email Card */}
               <div className="p-3 rounded-2xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 hover:border-[#D5A04B]/45 transition-colors flex items-center justify-between gap-2">
                 <a
                   href={gmailComposeUrl}
@@ -607,7 +820,7 @@ export function Footer() {
         ================================================================ */}
         <div
           aria-hidden="true"
-          className="gs-footer-wordmark mt-14 sm:mt-16 pt-6 border-t border-[#F5F2E9]/10 select-none overflow-hidden text-center"
+          className="gs-footer-wordmark mt-8 lg:mt-16 pt-4 lg:pt-6 border-t border-[#F5F2E9]/10 select-none overflow-hidden text-center"
         >
           <p className="font-serif font-semibold tracking-[0.14em] uppercase text-[clamp(2.5rem,9.8vw,8.25rem)] leading-[0.88] bg-gradient-to-b from-[#F5F2E9]/22 via-[#F5F2E9]/10 to-transparent bg-clip-text text-transparent">
             GARDENSCAPE
@@ -617,7 +830,7 @@ export function Footer() {
         {/* ================================================================
             BOTTOM LEGAL BAR + TACTILE BACK-TO-TOP CONTROL
         ================================================================ */}
-        <div className="mt-6 pt-6 border-t border-[#F5F2E9]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F2E9]/65">
+        <div className="mt-5 lg:mt-6 pt-5 lg:pt-6 border-t border-[#F5F2E9]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F2E9]/65">
           <p>© {new Date().getFullYear()} GARDENSCAPE AGRITECH. All rights reserved.</p>
 
           <p className="text-[#D5A04B] font-medium text-center">

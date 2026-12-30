@@ -30,6 +30,7 @@ import {
   Edit3,
   Send,
   FileText,
+  ChevronDown,
 } from 'lucide-react';
 import { CATALOG_ITEMS } from '@/data/catalog';
 import { CONTACT, WA_RECIPIENT_OPTIONS } from '@/data/contact';
@@ -90,6 +91,7 @@ export function ContactHubSection() {
   const [waRecipient, setWaRecipient] = useState<WhatsAppRecipient>('primary');
   const [openedWaNumbers, setOpenedWaNumbers] = useState<string[]>([]);
   const [showLivePreview, setShowLivePreview] = useState(false);
+  const [mobileFormOpen, setMobileFormOpen] = useState(false);
 
   // Live preview of the exact message before submit
   const liveDraftMessage = useMemo(
@@ -113,65 +115,70 @@ export function ContactHubSection() {
     };
   }, [clientType, selectedOfferings, cartItems, formData]);
 
-  // GSAP ScrollTrigger Entrance Choreography
+  // GSAP ScrollTrigger Entrance Choreography (Desktop 1024px+ Only)
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      gsap.from('.gs-contact-line', {
-        yPercent: 112,
-        opacity: 0,
-        duration: 0.88,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
+    mm.add(
+      '(min-width: 1024px)',
+      () => {
+        gsap.from('.gs-contact-line', {
+          yPercent: 112,
+          opacity: 0,
+          duration: 0.88,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        });
 
-      gsap.from('.gs-contact-left-item', {
-        y: 22,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.gs-contact-left',
-          start: 'top 82%',
-          once: true,
-        },
-      });
+        gsap.from('.gs-contact-left-item', {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.gs-contact-left',
+            start: 'top 82%',
+            once: true,
+          },
+        });
 
-      gsap.from('.gs-contact-form-wrap', {
-        y: 34,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.gs-contact-form-wrap',
-          start: 'top 82%',
-          once: true,
-        },
-      });
+        gsap.from('.gs-contact-form-wrap', {
+          y: 34,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.gs-contact-form-wrap',
+            start: 'top 82%',
+            once: true,
+          },
+        });
 
-      gsap.to('.gs-contact-bg-lines', {
-        yPercent: 15,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }, sectionRef);
+        gsap.to('.gs-contact-bg-lines', {
+          yPercent: 15,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const handleCopy = (text: string, key: string) => {
@@ -258,7 +265,7 @@ export function ContactHubSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="gs-grain relative overflow-hidden py-20 sm:py-28 bg-[#FAF8F2] border-t border-[#82977A]/25"
+      className="gs-grain relative overflow-hidden py-12 lg:py-28 bg-[#FAF8F2] border-t border-[#82977A]/25"
     >
       {/* Ambient Botanical Glow Orbs & Architectural Linework */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -287,11 +294,101 @@ export function ContactHubSection() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* ================================================================
-              LEFT COLUMN — DEEP FOREST SPOTLIGHT DIRECT CONTACT HUB
+              MOBILE-ONLY COMPACT DIRECT ACTION CARD (< 1024px)
           ================================================================ */}
-          <div className="gs-contact-left lg:col-span-5 lg:sticky lg:top-24">
+          <div className="lg:hidden space-y-3">
+            <div className="rounded-[1.75rem] bg-[#152E20] text-[#F5F2E9] p-5 border border-[#D5A04B]/30 shadow-xl space-y-4">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D5A04B]">
+                  <span className="uiverse-pulse-dot" />
+                  <span>Direct Pune Desk</span>
+                </span>
+                <h2 className="font-serif text-3xl font-semibold leading-tight">
+                  Start Your <span className="italic text-[#D5A04B]">Project</span>
+                </h2>
+                <p className="text-xs text-[#F5F2E9]/72">
+                  Tap WhatsApp or Call for fast site visits &amp; bulk nursery quotes.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={getWhatsAppUrl(
+                    CONTACT.wa1,
+                    'Hello Gardenscape Agritech! I would like to inquire about landscaping or plant supply.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="uiverse-btn-whatsapp py-3 px-3 rounded-xl text-xs font-bold active:scale-95"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Primary WA</span>
+                </a>
+
+                <a
+                  href={`tel:+91${CONTACT.phone1Raw}`}
+                  className="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#F5F2E9]/10 border border-[#F5F2E9]/18 text-xs font-bold text-[#F5F2E9] active:scale-95 transition-transform"
+                >
+                  <Phone className="w-4 h-4 text-[#D5A04B] shrink-0" />
+                  <span>Call Desk</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                <a
+                  href={getWhatsAppUrl(
+                    CONTACT.wa2,
+                    'Hello Gardenscape Agritech! I would like to inquire about landscaping or plant supply.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 font-semibold text-[#F5F2E9]/85 active:scale-95 transition-transform"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#6EE79A]" />
+                  <span>2nd Desk WA</span>
+                </a>
+
+                <a
+                  href={directGmailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F5F2E9]/[0.06] border border-[#F5F2E9]/12 font-semibold text-[#F5F2E9]/85 active:scale-95 transition-transform"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#D5A04B]" />
+                  <span>Email Brief</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Expandable Full Quote Form Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileFormOpen((v) => !v)}
+              aria-expanded={mobileFormOpen || formSubmitted}
+              className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-[#234B35]/15 text-xs font-bold text-[#152E20] shadow-xs active:scale-[0.99] transition-transform"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#829B45]" />
+                <span>
+                  {cartCount > 0
+                    ? `Fill Quote Form (${cartCount} Bag ${cartCount === 1 ? 'Item' : 'Items'} Attached)`
+                    : 'Or Fill Detailed Project Quote Form'}
+                </span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#234B35] transition-transform duration-300 ${
+                  mobileFormOpen || formSubmitted ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* ================================================================
+              LEFT COLUMN — DEEP FOREST SPOTLIGHT DIRECT CONTACT HUB (DESKTOP 1024px+)
+          ================================================================ */}
+          <div className="gs-contact-left hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
             <div
               onMouseMove={handleSpotlightMove}
               className="uiverse-card-dark relative rounded-[2rem] text-[#F5F2E9] p-7 sm:p-9 space-y-6 shadow-[0_28px_70px_-20px_rgba(14,32,22,0.55)] overflow-hidden"
@@ -362,7 +459,7 @@ export function ContactHubSection() {
 
                 {/* Direct Contact Cards (Email + Both Desks + Instagram) */}
                 <div className="space-y-3">
-                  {/* Email Card (Opens Gmail Web Compose) */}
+                  {/* Email Card */}
                   <div className="gs-contact-left-item group p-3.5 sm:p-4 rounded-2xl bg-[#F5F2E9]/[0.06] hover:bg-[#F5F2E9]/[0.11] border border-[#F5F2E9]/14 hover:border-[#D5A04B]/45 transition-all flex items-center justify-between gap-3">
                     <a
                       href={directGmailHref}
@@ -550,10 +647,14 @@ export function ContactHubSection() {
           {/* ================================================================
               RIGHT COLUMN — INTERACTIVE QUOTE & WHATSAPP DISPATCH STUDIO
           ================================================================ */}
-          <div className="gs-contact-form-wrap lg:col-span-7">
+          <div
+            className={`gs-contact-form-wrap lg:col-span-7 ${
+              mobileFormOpen || formSubmitted ? 'block' : 'hidden lg:block'
+            }`}
+          >
             <div
               ref={formCardRef}
-              className="uiverse-card rounded-[2rem] bg-white/95 border border-[#234B35]/14 p-6 sm:p-9 lg:p-10 shadow-[0_24px_65px_-24px_rgba(21,46,32,0.18)]"
+              className="uiverse-card rounded-[2rem] bg-white/95 border border-[#234B35]/14 p-5 sm:p-9 lg:p-10 shadow-[0_24px_65px_-24px_rgba(21,46,32,0.18)]"
             >
               <AnimatePresence mode="wait">
                 {formSubmitted ? (
@@ -568,7 +669,6 @@ export function ContactHubSection() {
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-6"
                   >
-                    {/* Header with Spring Success Emblem */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#234B35]/12">
                       <div className="flex items-start gap-4">
                         <motion.div
@@ -595,7 +695,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* Prominent One-Click WhatsApp Desk Dispatch Buttons */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <motion.button
                         type="button"
@@ -672,7 +771,6 @@ export function ContactHubSection() {
                       </motion.button>
                     </div>
 
-                    {/* Snapshotted Message Preview Box */}
                     <div className="rounded-2xl bg-[#F5F2E9] border border-[#234B35]/14 p-4 sm:p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#234B35]/10">
                         <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#234B35]">
@@ -703,7 +801,6 @@ export function ContactHubSection() {
                       </pre>
                     </div>
 
-                    {/* Gmail Web Compose + Mailto Fallback + Edit Inquiry */}
                     <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                         <a
@@ -748,7 +845,6 @@ export function ContactHubSection() {
                     className="space-y-6"
                     noValidate
                   >
-                    {/* Form Header + Live Readiness Bar */}
                     <div className="space-y-4 pb-5 border-b border-[#234B35]/12">
                       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
@@ -770,7 +866,6 @@ export function ContactHubSection() {
                         </span>
                       </div>
 
-                      {/* Animated Quote Readiness Progress Hairline */}
                       <div className="space-y-2">
                         <div className="h-1.5 w-full rounded-full bg-[#234B35]/10 overflow-hidden">
                           <motion.div
@@ -799,7 +894,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* Attached Inquiry Bag Banner (Animated Mount/Unmount) */}
                     <AnimatePresence>
                       {cartItems.length > 0 && (
                         <motion.div
@@ -836,7 +930,6 @@ export function ContactHubSection() {
                       )}
                     </AnimatePresence>
 
-                    {/* STEP 1: Client Type Selector (Motion layoutId Spring Cards) */}
                     <div>
                       <label className="block text-xs font-bold tracking-[0.16em] uppercase text-[#234B35] mb-2.5">
                         1. I am a...
@@ -875,7 +968,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* STEP 2: Service / Product Interest Chips */}
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
                         <label className="block text-xs font-bold tracking-[0.16em] uppercase text-[#234B35]">
@@ -908,7 +1000,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* Contact Inputs */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-[11px] font-bold uppercase tracking-wider text-[#152E20]/80 mb-1.5">
@@ -971,7 +1062,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* Project Notes + Quick Starter Chips */}
                     <div className="space-y-2">
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-[#152E20]/80">
                         Additional Project Notes
@@ -1000,7 +1090,6 @@ export function ContactHubSection() {
                       </div>
                     </div>
 
-                    {/* STEP 3: WhatsApp Recipient Selector (Motion layoutId Spring Cards) */}
                     <div className="p-4 sm:p-5 rounded-2xl bg-[#F5F2E9]/85 border border-[#234B35]/14 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <label className="block text-xs font-bold tracking-[0.16em] uppercase text-[#234B35]">
@@ -1059,7 +1148,6 @@ export function ContactHubSection() {
                         })}
                       </div>
 
-                      {/* Collapsible Pre-Submit Live WhatsApp Message Preview */}
                       <AnimatePresence initial={false}>
                         {showLivePreview && (
                           <motion.div
@@ -1082,7 +1170,6 @@ export function ContactHubSection() {
                       </AnimatePresence>
                     </div>
 
-                    {/* Animated Validation Error Banner */}
                     <AnimatePresence>
                       {formError && (
                         <motion.div
@@ -1098,7 +1185,6 @@ export function ContactHubSection() {
                       )}
                     </AnimatePresence>
 
-                    {/* Submit Footer */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                       <motion.button
                         type="submit"

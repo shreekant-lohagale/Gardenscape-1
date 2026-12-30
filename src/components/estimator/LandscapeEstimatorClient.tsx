@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -51,6 +51,25 @@ export function LandscapeEstimatorClient() {
   const [locality, setLocality] = useState<string>(PUNE_LOCALITIES[0]);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['drip-irrigation']);
   const [selectedDesk, setSelectedDesk] = useState<'primary' | 'secondary'>('primary');
+
+  // Pre-select property type (and optional mode) when arriving from mobile quick-launch links
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    const propParam = params.get('property') as PropertyTypeId | null;
+    if (propParam) {
+      const matched = PROPERTY_OPTIONS.find((p) => p.id === propParam);
+      if (matched) {
+        setPropertyId(matched.id);
+        setArea(matched.defaultArea);
+      }
+    }
+
+    const modeParam = params.get('mode');
+    if (modeParam === 'amc' || modeParam === 'turnkey') {
+      setMode(modeParam);
+    }
+  }, []);
 
   const property = useMemo(
     () => PROPERTY_OPTIONS.find((p) => p.id === propertyId) ?? PROPERTY_OPTIONS[0],
@@ -122,7 +141,10 @@ export function LandscapeEstimatorClient() {
       const totalMin = baseMin + addonMin;
       const totalMax = baseMax + addonMax;
 
-      const minWeeks = Math.max(2, Math.round(area / 1200) + (tierId === 'architectural' ? 2 : 1));
+      const minWeeks = Math.max(
+        2,
+        Math.round(area / 1200) + (tierId === 'architectural' ? 2 : 1)
+      );
       const maxWeeks = minWeeks + (tierId === 'architectural' ? 3 : 2);
 
       return {
@@ -150,7 +172,10 @@ export function LandscapeEstimatorClient() {
         totalMin,
         totalMax,
         unitLabel: 'Indicative Monthly AMC Retainer',
-        timeline: area >= 5000 ? 'Dedicated On-Site Staff / Weekly Audit' : '4–8 Scheduled Visits / Month',
+        timeline:
+          area >= 5000
+            ? 'Dedicated On-Site Staff / Weekly Audit'
+            : '4–8 Scheduled Visits / Month',
         visitsNote: 'Annual contracts receive priority seasonal plant replacement',
       };
     }
@@ -165,15 +190,17 @@ export function LandscapeEstimatorClient() {
     return [
       'Hello Gardenscape Agritech! I used your Pune Project Estimator and would like a site visit / formal quote:',
       '',
-      `• Service: ${mode === 'turnkey' ? 'Turnkey Landscaping Execution' : 'Garden Maintenance (AMC)'}`,
+      `• Service: ${
+        mode === 'turnkey' ? 'Turnkey Landscaping Execution' : 'Garden Maintenance (AMC)'
+      }`,
       `• Property Type: ${property.label}`,
       `• Location: ${locality}`,
       `• Approx. Area: ${area.toLocaleString('en-IN')} sq. ft.`,
       `• Tier: ${tier.label}`,
       `• Selected Modules: ${addonNames}`,
-      `• Indicative Estimate: ${formatINR(estimate.totalMin)} – ${formatINR(estimate.totalMax)}${
-        mode === 'amc' ? ' / month' : ''
-      }`,
+      `• Indicative Estimate: ${formatINR(estimate.totalMin)} – ${formatINR(
+        estimate.totalMax
+      )}${mode === 'amc' ? ' / month' : ''}`,
       '',
       'Please let me know a convenient slot for a consultation.',
     ].join('\n');
@@ -187,7 +214,7 @@ export function LandscapeEstimatorClient() {
   );
 
   return (
-    <main className="gs-grain relative overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-28 bg-[#F5F2E9] min-h-screen">
+    <main className="gs-grain relative overflow-hidden pt-8 pb-24 sm:pt-12 sm:pb-28 bg-[#F5F2E9] min-h-screen">
       {/* Ambient Botanical Glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-24 -left-20 w-[440px] h-[440px] rounded-full bg-[#829B45]/10 blur-[120px]" />
@@ -208,7 +235,7 @@ export function LandscapeEstimatorClient() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/85 border border-[#234B35]/14 text-xs font-semibold text-[#234B35] hover:bg-[#234B35] hover:text-[#F5F2E9] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/85 border border-[#234B35]/14 text-xs font-semibold text-[#234B35] hover:bg-[#234B35] hover:text-[#F5F2E9] transition-colors active:scale-95"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Calculator</span>
@@ -236,7 +263,7 @@ export function LandscapeEstimatorClient() {
 
           {/* Mode Toggle: Turnkey Execution vs Monthly AMC */}
           <div
-            className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#EBE6D8]/90 border border-[#234B35]/12 self-start lg:self-end"
+            className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#EBE6D8]/90 border border-[#234B35]/12 self-start lg:self-end max-w-full overflow-x-auto no-scrollbar"
             role="tablist"
             aria-label="Choose estimation mode"
           >
@@ -288,9 +315,7 @@ export function LandscapeEstimatorClient() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#82977A]">
                   01 / Property Type
                 </p>
-                <span className="text-xs font-semibold text-[#234B35]">
-                  {property.label}
-                </span>
+                <span className="text-xs font-semibold text-[#234B35]">{property.label}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -302,7 +327,7 @@ export function LandscapeEstimatorClient() {
                       key={opt.id}
                       type="button"
                       onClick={() => handlePropertyChange(opt.id)}
-                      className={`text-left p-4 rounded-2xl border transition-all duration-300 flex items-start gap-3.5 ${
+                      className={`text-left p-4 rounded-2xl border transition-all duration-300 flex items-start gap-3.5 active:scale-[0.985] ${
                         active
                           ? 'bg-[#152E20] text-[#F5F2E9] border-[#152E20] shadow-md'
                           : 'bg-[#FAF8F2] text-[#152E20] border-[#234B35]/12 hover:border-[#234B35]/40'
@@ -374,7 +399,7 @@ export function LandscapeEstimatorClient() {
                         key={preset}
                         type="button"
                         onClick={() => setArea(preset)}
-                        className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                        className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors active:scale-95 ${
                           area === preset
                             ? 'bg-[#234B35] text-[#F5F2E9] border-[#234B35]'
                             : 'bg-[#FAF8F2] text-[#234B35] border-[#234B35]/14 hover:border-[#234B35]'
@@ -428,7 +453,7 @@ export function LandscapeEstimatorClient() {
                       key={t.id}
                       type="button"
                       onClick={() => setTierId(t.id)}
-                      className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
+                      className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 active:scale-[0.99] ${
                         active
                           ? 'bg-[#FAF8F2] border-[#234B35] ring-2 ring-[#829B45]/35 shadow-sm'
                           : 'bg-white border-[#234B35]/12 hover:border-[#234B35]/35'
@@ -497,7 +522,7 @@ export function LandscapeEstimatorClient() {
                       key={mod.id}
                       type="button"
                       onClick={() => toggleAddon(mod.id)}
-                      className={`text-left p-4 rounded-2xl border transition-all flex items-start gap-3 ${
+                      className={`text-left p-4 rounded-2xl border transition-all flex items-start gap-3 active:scale-[0.985] ${
                         checked
                           ? 'bg-[#234B35]/6 border-[#234B35] shadow-xs'
                           : 'bg-[#FAF8F2]/80 border-[#234B35]/12 hover:border-[#234B35]/35'
@@ -633,7 +658,7 @@ export function LandscapeEstimatorClient() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="uiverse-btn-whatsapp w-full py-3.5 px-5 rounded-xl text-sm font-semibold"
+                  className="uiverse-btn-whatsapp w-full py-3.5 px-5 rounded-xl text-sm font-semibold active:scale-[0.98]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Estimate on WhatsApp</span>
@@ -655,8 +680,8 @@ export function LandscapeEstimatorClient() {
               <div className="pt-4 border-t border-[#F5F2E9]/12 flex items-start gap-2.5 text-[11px] text-[#F5F2E9]/68 leading-relaxed">
                 <ShieldCheck className="w-4 h-4 text-[#829B45] shrink-0 mt-0.5" />
                 <span>
-                  {estimate.visitsNote}. Figures are indicative Pune planning ranges—exact
-                  BOQ pricing is confirmed after a quick on-site inspection.
+                  {estimate.visitsNote}. Figures are indicative Pune planning ranges—exact BOQ
+                  pricing is confirmed after a quick on-site inspection.
                 </span>
               </div>
             </div>

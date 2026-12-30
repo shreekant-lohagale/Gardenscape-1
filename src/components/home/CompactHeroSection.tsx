@@ -2,10 +2,31 @@
 
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { ArrowRight, Calculator, MessageCircle, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  Calculator,
+  Compass,
+  Hotel,
+  MessageCircle,
+  Package,
+  Sparkles,
+  Trees,
+  Wrench,
+} from 'lucide-react';
 import { CONTACT } from '@/data/contact';
 import { CATALOG_ITEMS } from '@/data/catalog';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+
+const INTENT_CHIPS = [
+  { label: 'Villas', href: '/projects', icon: Compass },
+  { label: 'Cafes & Hotels', href: '/projects', icon: Hotel },
+  { label: 'Societies', href: '/services/garden-maintenance-amc', icon: Trees },
+  { label: 'Turnkey', href: '/services/turnkey-landscaping', icon: Building2 },
+  { label: 'AMC Care', href: '/services/garden-maintenance-amc', icon: Wrench },
+  { label: 'Wholesale', href: '/wholesale-nursery', icon: Package },
+  { label: 'Plant Finder', href: '/plant-finder', icon: Sparkles },
+] as const;
 
 export function CompactHeroSection() {
   const heroImage =
@@ -18,108 +39,94 @@ export function CompactHeroSection() {
   );
 
   return (
-    <section className="gs-grain relative overflow-hidden bg-[#F5F2E9] pt-4 pb-10 sm:pt-8 sm:pb-16">
-      {/* Subtle Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-20 -right-20 w-[340px] h-[340px] rounded-full bg-[#D5A04B]/14 blur-[110px]" />
-        <div className="absolute bottom-0 -left-20 w-[320px] h-[320px] rounded-full bg-[#829B45]/12 blur-[110px]" />
-      </div>
+    <section className="bg-[#F5F2E9] px-2.5 sm:px-4 pt-1 pb-5 space-y-3.5">
+      {/* Full-Bleed Architectural Mobile Hero (Aman / Rivian Thumb-Zone Style) */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full min-h-[76svh] max-h-[680px] rounded-[2rem] overflow-hidden bg-[#152E20] shadow-[0_22px_55px_-20px_rgba(14,32,22,0.5)] flex flex-col justify-between"
+      >
+        {/* Background Image */}
+        <img
+          src={heroImage}
+          alt="Gardenscape Agritech turnkey landscape in Pune"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+        />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-          {/* Left: Punchy Editorial Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-4 sm:space-y-5"
+        {/* Subtle Top & Rich Bottom Editorial Scrim */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C1C13]/55 via-[#0E2016]/15 to-[#0B1810]/94" />
+
+        {/* Top Minimal Frosted Bar */}
+        <div className="relative z-10 flex items-center justify-between gap-2 p-4">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#152E20]/70 backdrop-blur-md border border-[#F5F2E9]/16 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F5F2E9]">
+            <span className="uiverse-pulse-dot" />
+            <span>Pune • Turnkey &amp; Nursery</span>
+          </span>
+
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F5F2E9]/14 backdrop-blur-md border border-[#F5F2E9]/20 text-[11px] font-semibold text-[#F5F2E9] active:scale-95 transition-transform"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#234B35]/8 border border-[#234B35]/14 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#234B35]">
-              <span className="uiverse-pulse-dot" />
-              <span>Pune Turnkey Landscapes &amp; Nursery</span>
-            </div>
+            <span>Work</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#D5A04B]" />
+          </Link>
+        </div>
 
-            <h1 className="font-serif text-[2.6rem] sm:text-6xl lg:text-[4.25rem] font-semibold text-[#152E20] leading-[0.98] tracking-tight">
-              Living Spaces,{' '}
-              <span className="italic font-medium gs-text-shimmer pr-1">Built to Endure.</span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-[#152E20]/74 max-w-lg leading-relaxed">
-              Turnkey gardens, AMC care, and wholesale nursery supply for Pune villas, hotels,
-              cafes, and housing societies.
+        {/* Bottom Thumb-Zone Editorial Copy & CTAs */}
+        <div className="relative z-10 p-5 pb-6 space-y-4">
+          <div className="space-y-2">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D5A04B]">
+              MPLA Design × Gardenscape Execution
             </p>
+            <h1 className="font-serif text-[2.55rem] sm:text-5xl font-semibold text-[#F5F2E9] leading-[0.98] tracking-tight">
+              Living Spaces,{' '}
+              <span className="italic font-medium text-[#E7BE74]">Built to Endure.</span>
+            </h1>
+            <p className="text-[13px] text-[#F5F2E9]/80 leading-snug max-w-sm">
+              Turnkey gardens, monthly AMC &amp; wholesale nursery supply across Pune.
+            </p>
+          </div>
 
-            {/* Two Focused Actions */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          {/* 2 Equal Thumb-Friendly Primary Actions */}
+          <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <Link
+              href="/estimator"
+              className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#D5A04B] text-[#152E20] text-xs font-bold shadow-lg active:scale-95 transition-transform"
+            >
+              <Calculator className="w-4 h-4 shrink-0" />
+              <span>Estimate Cost</span>
+            </Link>
+
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uiverse-btn-whatsapp py-3.5 px-4 rounded-2xl text-xs font-bold active:scale-95"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* 1-Tap Intent Quick-Jump Strip */}
+      <div className="-mx-2.5 sm:-mx-4 px-2.5 sm:px-4 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 w-max py-0.5">
+          {INTENT_CHIPS.map((chip) => {
+            const Icon = chip.icon;
+            return (
               <Link
-                href="/estimator"
-                className="uiverse-btn-primary px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold shadow-sm"
+                key={chip.label}
+                href={chip.href}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 border border-[#234B35]/14 text-xs font-semibold text-[#152E20] shadow-[0_2px_10px_rgba(21,46,32,0.05)] active:scale-95 transition-transform whitespace-nowrap"
               >
-                <Calculator className="w-4 h-4 text-[#D5A04B]" />
-                <span>Estimate Site Cost</span>
-                <ArrowRight className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5 text-[#829B45]" />
+                <span>{chip.label}</span>
               </Link>
-
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="uiverse-btn-whatsapp px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Desk</span>
-              </a>
-            </div>
-
-            {/* Ultra-Compact Trust Strip */}
-            <div className="pt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs font-semibold text-[#234B35]/80">
-              <span>• MPLA Design Synergy</span>
-              <span>• 100% Acclimatized Stock</span>
-              <span>• Pune &amp; PCMC</span>
-            </div>
-          </motion.div>
-
-          {/* Right: Editorial Arch Frame */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[5/4] rounded-t-[4.5rem] sm:rounded-t-[7.5rem] rounded-b-[1.75rem] overflow-hidden border border-[#234B35]/15 shadow-[0_24px_60px_-24px_rgba(21,46,32,0.35)] bg-[#EBE6D8]">
-                <img
-                  src={heroImage}
-                  alt="Gardenscape Agritech turnkey landscape in Pune"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E2016]/70 via-transparent to-transparent" />
-
-                {/* Floating Bottom Glass Bar */}
-                <div className="absolute inset-x-3 sm:inset-x-5 bottom-3 sm:bottom-5 gs-glass-dark rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-[#F5F2E9]">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded-xl bg-[#D5A04B]/20 text-[#D5A04B] flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D5A04B]">
-                        Blueprint to Bloom
-                      </p>
-                      <p className="text-xs font-semibold truncate">
-                        Design • Nursery • Execution • AMC
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href="/projects"
-                    className="shrink-0 px-3 py-1.5 rounded-lg bg-[#D5A04B] text-[#152E20] text-[11px] font-bold hover:bg-[#F5F2E9] transition-colors"
-                  >
-                    Projects
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
