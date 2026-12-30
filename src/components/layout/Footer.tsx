@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'motion/react';
@@ -50,6 +51,8 @@ const FOOTER_TRUST_PILLS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const showPreFooterCta = pathname !== '/';
   const footerRef = useRef<HTMLElement | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -58,19 +61,21 @@ export function Footer() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      gsap.from('.gs-footer-cta-line', {
-        yPercent: 112,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.gs-footer-cta',
-          start: 'top 86%',
-          once: true,
-        },
-      });
+      if (footerRef.current?.querySelector('.gs-footer-cta')) {
+        gsap.from('.gs-footer-cta-line', {
+          yPercent: 112,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.gs-footer-cta',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      }
 
       gsap.from('.gs-footer-col', {
         y: 28,
@@ -196,10 +201,11 @@ export function Footer() {
         {/* ================================================================
             PRE-FOOTER ARCHITECTURAL CTA BANNER (UIVERSE SPOTLIGHT CARD)
         ================================================================ */}
-        <div
-          onMouseMove={handleSpotlightMove}
-          className="gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden"
-        >
+        {showPreFooterCta && (
+          <div
+            onMouseMove={handleSpotlightMove}
+            className="gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden"
+          >
           {/* Subtle Architectural Grid Backdrop */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -309,7 +315,8 @@ export function Footer() {
               </motion.a>
             </div>
           </div>
-        </div>
+          </div>
+        )}
 
         {/* ================================================================
             MAIN 4-COLUMN ARCHITECTURAL FOOTER GRID
