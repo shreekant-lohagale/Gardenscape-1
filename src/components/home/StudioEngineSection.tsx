@@ -54,7 +54,7 @@ export function StudioEngineSection() {
   ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <section id="process" className="py-12 sm:py-18 bg-[#EBE6D8]/50 border-y border-[#234B35]/10">
+    <section className="py-12 sm:py-18 bg-[#EBE6D8]/50 border-y border-[#234B35]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* CHAPTER 3: Compact Dark Process Switcher + Interactive Tools */}
         <div className="rounded-[2rem] bg-[#152E20] text-[#F5F2E9] p-5 sm:p-8 lg:p-10 border border-[#D5A04B]/28 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">

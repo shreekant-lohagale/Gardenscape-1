@@ -10,7 +10,7 @@ export function VisualProofSection() {
   const featured = PROJECTS[0];
 
   return (
-    <section id="showcase" className="py-12 sm:py-18 bg-[#F5F2E9]">
+    <section className="py-12 sm:py-18 bg-[#F5F2E9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* PART A: Horizontal Mobile Swipe Reel (4-col Grid on Desktop) */}
         <div className="space-y-5">
@@ -72,10 +72,7 @@ export function VisualProofSection() {
 
         {/* PART B: Interactive Drag-to-Reveal Blueprint -> Bloom Slider */}
         {featured && (
-          <div
-            id="blueprint-to-bloom"
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-[2rem] bg-white/85 border border-[#234B35]/12 p-4 sm:p-6 lg:p-8 shadow-[0_18px_45px_-28px_rgba(21,46,32,0.22)]"
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-[2rem] bg-white/85 border border-[#234B35]/12 p-4 sm:p-6 lg:p-8 shadow-[0_18px_45px_-28px_rgba(21,46,32,0.22)]">
             {/* Interactive Slider Canvas */}
             <div className="lg:col-span-7">
               <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden select-none bg-[#152E20]">

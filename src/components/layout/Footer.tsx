@@ -52,30 +52,15 @@ const FOOTER_TRUST_PILLS = [
 
 export function Footer() {
   const pathname = usePathname();
-  const showPreFooterCta = pathname !== '/';
+  const isHome = pathname === '/';
   const footerRef = useRef<HTMLElement | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // GSAP ScrollTrigger Choreography: Pre-footer reveal, staggered columns, rotating seal & giant wordmark lift
+  // GSAP ScrollTrigger Choreography: staggered columns, rotating seal & giant wordmark lift
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      if (footerRef.current?.querySelector('.gs-footer-cta')) {
-        gsap.from('.gs-footer-cta-line', {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.gs-footer-cta',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      }
 
       gsap.from('.gs-footer-col', {
         y: 28,
@@ -125,6 +110,38 @@ export function Footer() {
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      isHome ? '(min-width: 1024px)' : '(min-width: 0px)',
+      () => {
+        gsap.fromTo(
+          '.gs-footer-cta-line',
+          { yPercent: 112, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.gs-footer-cta',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+        ScrollTrigger.refresh();
+      },
+      footerRef
+    );
+
+    return () => mm.revert();
+  }, [isHome]);
 
   const handleCopy = async (text: string, key: string) => {
     try {
@@ -201,11 +218,12 @@ export function Footer() {
         {/* ================================================================
             PRE-FOOTER ARCHITECTURAL CTA BANNER (UIVERSE SPOTLIGHT CARD)
         ================================================================ */}
-        {showPreFooterCta && (
-          <div
-            onMouseMove={handleSpotlightMove}
-            className="gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden"
-          >
+        <div
+          onMouseMove={handleSpotlightMove}
+          className={`gs-footer-cta uiverse-card-dark relative rounded-[2rem] p-7 sm:p-10 lg:p-12 mb-14 sm:mb-16 border border-[#D5A04B]/30 shadow-[0_28px_70px_-20px_rgba(6,15,10,0.65)] overflow-hidden ${
+            isHome ? 'hidden lg:block' : ''
+          }`}
+        >
           {/* Subtle Architectural Grid Backdrop */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -315,8 +333,7 @@ export function Footer() {
               </motion.a>
             </div>
           </div>
-          </div>
-        )}
+        </div>
 
         {/* ================================================================
             MAIN 4-COLUMN ARCHITECTURAL FOOTER GRID
