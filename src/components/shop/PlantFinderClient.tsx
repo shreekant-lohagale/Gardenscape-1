@@ -11,11 +11,13 @@ import {
   Mail,
   MessageCircle,
   RotateCcw,
+  ShoppingBag,
   Sparkles,
   Sun,
 } from 'lucide-react';
 import { getCatalogItemBySlug } from '@/data/catalog';
 import { CONTACT } from '@/data/contact';
+import { useCart } from '@/context/CartContext';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { getGmailComposeUrl } from '@/lib/email';
 import type { CatalogItem } from '@/types';
@@ -44,6 +46,7 @@ const VESSEL_STYLES: { id: StyleId; label: string; note: string }[] = [
 ];
 
 export function PlantFinderClient() {
+  const { addToBag, setCartOpen, showToast } = useCart();
   const [space, setSpace] = useState<SpaceId>('balcony');
   const [light, setLight] = useState<LightId>('partial-shade');
   const [style, setStyle] = useState<StyleId>('minimal-ceramic');
@@ -113,6 +116,20 @@ export function PlantFinderClient() {
     setSpace('balcony');
     setLight('partial-shade');
     setStyle('minimal-ceramic');
+  };
+
+  const handleAddFullBundleToBag = () => {
+    let addedCount = 0;
+    recommendation.items.forEach((item) => {
+      if (item.type === 'product') {
+        addToBag(item, item.variants?.[0] || item.unit, 1);
+        addedCount += 1;
+      }
+    });
+    if (addedCount > 0) {
+      showToast(`Added ${addedCount}-Item Bundle to Quote Bag`);
+      setCartOpen(true);
+    }
   };
 
   return (
@@ -331,6 +348,14 @@ export function PlantFinderClient() {
 
               {/* CTAs */}
               <div className="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={handleAddFullBundleToBag}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#D5A04B] hover:bg-[#e1ae5a] text-[#152E20] text-sm font-bold transition-colors shadow-md"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add 3-Item Bundle to Quote Bag</span>
+                </button>
                 <a
                   href={waUrl}
                   target="_blank"

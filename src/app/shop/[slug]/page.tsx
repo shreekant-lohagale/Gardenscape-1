@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { CATALOG_ITEMS, getCatalogItemBySlug } from '@/data/catalog';
 import { ProductDetailClient } from '@/components/shop/ProductDetailClient';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscapeagritech.vercel.app';
+
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -67,5 +69,51 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   );
   const relatedItems = [...sameCategory, ...others].slice(0, 4);
 
-  return <ProductDetailClient item={item} relatedItems={relatedItems} />;
+  const absoluteImage = item.image.startsWith('http')
+    ? item.image
+    : `${SITE_URL}${item.image}`;
+
+  const jsonLd =
+    item.type === 'service'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: item.name,
+          description: item.description,
+          image: absoluteImage,
+          provider: {
+            '@type': 'LocalBusiness',
+            name: 'Gardenscape Agritech',
+            url: SITE_URL,
+          },
+          areaServed: {
+            '@type': 'City',
+            name: 'Pune',
+          },
+          url: `${SITE_URL}/shop/${item.slug}`,
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: item.name,
+          description: item.description,
+          image: absoluteImage,
+          category: item.category,
+          brand: {
+            '@type': 'Brand',
+            name: 'Gardenscape Agritech',
+          },
+          areaServed: 'Pune',
+          url: `${SITE_URL}/shop/${item.slug}`,
+        };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProductDetailClient item={item} relatedItems={relatedItems} />
+    </>
+  );
 }

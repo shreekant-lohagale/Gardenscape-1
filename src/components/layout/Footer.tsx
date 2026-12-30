@@ -31,15 +31,15 @@ const EXPLORE_LINKS = [
   { label: 'Cost Estimator', href: '/estimator', featured: true },
   { label: 'Plant & Planter Finder', href: '/plant-finder' },
   { label: 'Shop & Services', href: '/shop' },
-  { label: 'Book Consultation', href: '/#contact' },
+  { label: 'About Gardenscape', href: '/about' },
 ];
 
 const SOLUTION_LINKS = [
-  { label: 'Landscape Architecture (MPLA)', href: '/projects' },
-  { label: 'Turnkey Landscape Execution', href: '/estimator' },
-  { label: 'Garden Maintenance (AMC)', href: '/estimator' },
+  { label: 'Turnkey Landscape Execution', href: '/services/turnkey-landscaping' },
+  { label: 'Garden Maintenance (AMC)', href: '/services/garden-maintenance-amc' },
+  { label: 'Wholesale Nursery & B2B Supply', href: '/wholesale-nursery' },
   { label: 'Plant & Planter Matcher', href: '/plant-finder' },
-  { label: 'Indoor, Outdoor & Wholesale Plants', href: '/shop' },
+  { label: 'Indoor, Outdoor & Pots Catalog', href: '/shop' },
   { label: 'Soil, Cocopeat & Organic Manure', href: '/shop' },
 ];
 

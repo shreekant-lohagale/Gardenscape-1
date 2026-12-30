@@ -11,8 +11,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Custom Site Quote',
     unit: 'Residential, Resort & Commercial',
-    image:
-      'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=800&q=80',
+    image: '/images/landscape-execution.png',
     description:
       'Complete on-site landscape execution turning architectural drawings into lush, enduring living gardens.',
     variants: ['Villa Garden', 'Commercial Campus', 'Resort Grounds'],
@@ -28,8 +27,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Monthly / Annual AMC',
     unit: 'Scheduled Horticulturist Care',
-    image:
-      'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=800&q=80',
+    image: '/images/garden-maintenance.png',
     description:
       'Consistent pruning, lawn manicuring, organic fertilization, and pest management to keep gardens thriving.',
     variants: ['Monthly Care', 'Quarterly Overhaul', 'Commercial AMC'],
@@ -62,8 +60,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Bulk B2B Project Lot',
-    image:
-      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80',
+    image: '/images/wholesale-plants.png',
     description:
       'Direct-from-nursery bulk plant supply for builders, resorts, townships, and landscape contractors.',
     variants: ['50+ Units', '250+ Units', '1000+ Project Lot'],
@@ -79,8 +76,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Ceramic & Terracotta Series',
-    image:
-      'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80',
+    image: '/images/designer-pots.png',
     description:
       'Minimalist glazed ceramic, matte stoneware, and breathable terracotta pots with built-in drainage.',
     variants: ['Warm Ivory 8"', 'Terracotta 10"', 'Forest Matte 12"'],
@@ -96,8 +92,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'FRP & Cast-Stone Series',
-    image:
-      'https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=800&q=80',
+    image: '/images/statement-planters.png',
     description:
       'UV-resistant FRP and cast-stone architectural planters tailored for villa entrances, patios, and lobbies.',
     variants: ['18" Cylinder', '24" Tapered', '36" Rectangular Trough'],
@@ -113,8 +108,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     price: null,
     priceLabel: 'Price on Request',
     unit: 'Complete 4-Piece Kit',
-    image:
-      'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80',
+    image: '/images/precision-garden-tools.png',
     description:
       'Hardened steel bypass pruners, ergonomic hand trowel, cultivator, and watering essentials built to last.',
     variants: ['Essential 4-Pc Kit', 'Pro Pruner Set', 'Full Gardener Bundle'],
