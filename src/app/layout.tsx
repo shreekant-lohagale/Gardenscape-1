@@ -23,7 +23,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-plus-jakarta-sans',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscape-1.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gardenscapeagritech.vercel.app';
 const SITE_TITLE = 'GARDENSCAPE AGRITECH — Where Nature Meets Innovation';
 const SITE_DESCRIPTION =
   'Turnkey landscape architecture, garden execution, wholesale & retail plant nursery, designer planters, and organic growing media in Pune & across India.';

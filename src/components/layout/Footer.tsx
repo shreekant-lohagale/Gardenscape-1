@@ -27,19 +27,19 @@ import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { getGmailComposeUrl } from '@/lib/email';
 
 const EXPLORE_LINKS = [
-  { label: 'Spaces Showcase', href: '/#showcase' },
-  { label: 'Shop & Services', href: '/shop', featured: true },
-  { label: 'Blueprint to Bloom', href: '/#blueprint-to-bloom' },
-  { label: '4-Step Process', href: '/#process' },
+  { label: 'Projects & Case Studies', href: '/projects', featured: true },
+  { label: 'Cost Estimator', href: '/estimator', featured: true },
+  { label: 'Plant & Planter Finder', href: '/plant-finder' },
+  { label: 'Shop & Services', href: '/shop' },
   { label: 'Book Consultation', href: '/#contact' },
 ];
 
 const SOLUTION_LINKS = [
-  { label: 'Landscape Architecture & Planning', href: '/#blueprint-to-bloom' },
-  { label: 'Turnkey Landscape Execution', href: '/#showcase' },
-  { label: 'Garden Maintenance (AMC)', href: '/#process' },
+  { label: 'Landscape Architecture (MPLA)', href: '/projects' },
+  { label: 'Turnkey Landscape Execution', href: '/estimator' },
+  { label: 'Garden Maintenance (AMC)', href: '/estimator' },
+  { label: 'Plant & Planter Matcher', href: '/plant-finder' },
   { label: 'Indoor, Outdoor & Wholesale Plants', href: '/shop' },
-  { label: 'Architectural Pots & Planters', href: '/shop' },
   { label: 'Soil, Cocopeat & Organic Manure', href: '/shop' },
 ];
 
@@ -299,7 +299,7 @@ export function Footer() {
                   </defs>
                   <text className="fill-current text-[7.8px] font-bold uppercase tracking-[0.23em]">
                     <textPath href="#gsFooterSealPath">
-                      • GARDENSCAΡE AGRITECH • EST. TURNKEY
+                      • GARDENSCAPE AGRITECH • EST. TURNKEY
                     </textPath>
                   </text>
                 </svg>

@@ -31,10 +31,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'showcase', label: 'Showcase', mobileLabel: 'Project Showcase', href: '/#showcase' },
+  { id: 'projects', label: 'Projects', mobileLabel: 'Projects & Case Studies', href: '/projects' },
   { id: 'shop', label: 'Shop', mobileLabel: 'Plants & Supplies', href: '/shop' },
   { id: 'estimator', label: 'Estimator', mobileLabel: 'Cost Estimator', href: '/estimator' },
-  { id: 'process', label: 'Process', mobileLabel: 'Our Process', href: '/#process' },
+  { id: 'finder', label: 'Plant Finder', mobileLabel: 'Plant & Planter Finder', href: '/plant-finder' },
   { id: 'contact', label: 'Contact', mobileLabel: 'Book Consultation', href: '/#contact' },
 ];
 
@@ -66,8 +66,12 @@ export function Navbar() {
       setActiveNav('shop');
     } else if (pathname?.startsWith('/estimator')) {
       setActiveNav('estimator');
+    } else if (pathname?.startsWith('/projects')) {
+      setActiveNav('projects');
+    } else if (pathname?.startsWith('/plant-finder')) {
+      setActiveNav('finder');
     } else {
-      setActiveNav('showcase');
+      setActiveNav('projects');
     }
   }, [pathname]);
 

@@ -8,6 +8,7 @@ import { MarqueeStrip } from '@/components/sections/MarqueeStrip';
 import { SpacesBentoSection } from '@/components/sections/SpacesBentoSection';
 import { BlueprintToBloomSection } from '@/components/sections/BlueprintToBloomSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
+import { InteractiveToolsBanner } from '@/components/sections/InteractiveToolsBanner';
 import { CatalogSection } from '@/components/sections/CatalogSection';
 import { ContactHubSection } from '@/components/sections/ContactHubSection';
 
@@ -111,6 +112,7 @@ export default function HomePage() {
       <SpacesBentoSection />
       <BlueprintToBloomSection />
       <ProcessSection />
+      <InteractiveToolsBanner />
       <CatalogSection />
       <ContactHubSection />
     </main>
